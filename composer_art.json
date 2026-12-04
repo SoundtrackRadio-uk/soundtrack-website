@@ -1,0 +1,52 @@
+{
+ "hans-zimmer": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/22/2a/1d/222a1d18-6d21-fec2-3ef0-ce0f7988ed65/06UMGIM05485.rgb.jpg/600x600bb.jpg",
+  "album": "Gladiator (Soundtrack from the Motion Picture)",
+  "apple": "https://music.apple.com/gb/album/gladiator-soundtrack-from-the-motion-picture/1440563157"
+ },
+ "john-williams": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/29/1c/17/291c1798-5d54-9b64-4b89-a19805cec0f8/18UMGIM22119.rgb.jpg/600x600bb.jpg",
+  "album": "Star Wars: A New Hope (Original Motion Picture Score)",
+  "apple": "https://music.apple.com/gb/album/star-wars-a-new-hope-original-motion-picture-score/1375814280"
+ },
+ "ennio-morricone": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4f/1b/0a/4f1b0a74-1951-bd22-3b1a-ad516eb0ec13/00724359862156.rgb.jpg/600x600bb.jpg",
+  "album": "The Good, The Bad & The Ugly (Original Motion Picture Soundtrack)",
+  "apple": "https://music.apple.com/gb/album/the-good-the-bad-the-ugly-expanded-edition/715628596"
+ },
+ "jeremy-soule": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bb/06/ea/bb06eaa5-9500-d663-a31c-1a8c19f68f19/093155117877_cover.jpg/600x600bb.jpg",
+  "album": "The Elder Scrolls V: Skyrim (Original Game Soundtrack)",
+  "apple": "https://music.apple.com/gb/album/the-elder-scrolls-v-skyrim-original-game-soundtrack/1849547039"
+ },
+ "craig-armstrong": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f0/17/7e/f0177e57-2100-ed73-c97b-883d1fba71bb/480.jpg/600x600bb.jpg",
+  "album": "Love Actually (Original Motion Picture Score)",
+  "apple": "https://music.apple.com/gb/album/love-actually-original-motion-picture-score/1593300415"
+ },
+ "max-richter": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d8/c4/27/d8c427f0-894c-3bef-5a53-fc1586b13832/24UMGIM54872.rgb.jpg/600x600bb.jpg",
+  "album": "The Blue Notebooks (20 Year Edition)",
+  "apple": "https://music.apple.com/gb/album/richter-the-blue-notebooks-20-year-edition/1775435073"
+ },
+ "danny-elfman": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2e/ec/0b/2eec0b4b-cac1-5d51-2ab8-4e83a1f56b94/00008811013325.rgb.jpg/600x600bb.jpg",
+  "album": "Edward Scissorhands (Music From the Motion Picture)",
+  "apple": "https://music.apple.com/gb/album/edward-scissorhands-music-from-the-motion-picture/1440789927"
+ },
+ "john-lunn": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/e7/a5/47/e7a5471d-4bd8-310c-76a8-f52c4266d2e6/22UMGIM38072.rgb.jpg/600x600bb.jpg",
+  "album": "Downton Abbey: A New Era (Original Motion Picture Soundtrack)",
+  "apple": "https://music.apple.com/gb/album/downton-abbey-a-new-era-original-motion-picture-soundtrack/1619436766"
+ },
+ "anthony-willis": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e3/8d/56/e38d56a7-88ec-f75e-da34-a921798fb84d/196874089392.jpg/600x600bb.jpg",
+  "album": "Wuthering Heights (Original Motion Picture Score)",
+  "apple": "https://music.apple.com/gb/album/wuthering-heights-original-motion-picture-score/1878251239"
+ },
+ "ilan-eshkeri": {
+  "img": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/96/6d/dd/966ddd79-2b7e-054f-4471-3088b9d7df85/00602517490154.rgb.jpg/600x600bb.jpg",
+  "album": "Stardust (Music from the Motion Picture)",
+  "apple": "https://music.apple.com/gb/album/stardust-music-from-the-motion-picture/1442669224"
+ }
+}

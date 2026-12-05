@@ -67,39 +67,84 @@ const norm = (x) => norm0(String(x || "").replace(/&/g, " and ")).split(" ").map
 const overlap = (a, b) => { const A = new Set(a.split(" ")), B = new Set(b.split(" ")); let n = 0; A.forEach((w) => { if (B.has(w)) n++; }); return n / Math.max(A.size, B.size, 1); };
 
 // Album art + Apple Music link from Apple's public search.
-// Tries the full name first, then simpler searches: "A and B" or "A & B" duets, then the first artist only.
+// Soundtrack titles often look like "The Main Theme from the TV series Breaking Bad", so the film / show
+// name ("Breaking Bad") is pulled out and used too: a track by the right composer on that film's
+// album counts as a match, and if no single track is found the film's soundtrack album cover is used.
+const FROM = /\s+from\s+(?:the\s+)?(?:original\s+)?(?:motion picture|movie|film|video game|game|tv series|tv show|television series|series|show|musical|miniseries)?\s*(?:soundtrack\s+)?(?:to\s+)?["“]?(.+?)["”]?\s*$/i;
+export function workOf(title) {
+  const m = (title || "").match(FROM);
+  return m ? m[1].replace(/\(.*?\)/g, "").trim() : "";
+}
+const plain = (title) => title.replace(FROM, "").replace(/["“”]/g, "").replace(/\(.*?\)/g, "").trim();
+
 export async function lookup(artist, title) {
-  const t = title.replace(/\s+from the (movie|film|video game|game|tv series|tv show|series|show|musical)\b.*$/i, "").replace(/["“”]/g, "").replace(/\(.*?\)/g, "").trim();
+  const t = plain(title);
+  const work = workOf(title);
   const firstArtist = artist.split(/\s+(?:and|&|with|feat\.?|ft\.?|duet with)\s+|,\s*/i)[0].trim();
   const terms = [`${artist} ${t}`, `${artist.replace(/\s+(and|&)\s+/gi, " ")} ${t}`, `${firstArtist} ${t}`];
+  if (work) terms.push(`${firstArtist} ${work}`, `${work} ${t}`, `${work} theme`);
   for (const term of [...new Set(terms)]) {
-    const r = await lookupOnce(artist, title, term, firstArtist);
+    const r = await lookupOnce(artist, t, term, firstArtist, work);
+    if (r.art) return r;
+  }
+  if (work) {
+    const r = await albumOnce(work, firstArtist);
     if (r.art) return r;
   }
   return {};
 }
 
-async function lookupOnce(artist, title, term, firstArtist) {
+async function search(term, entity) {
+  const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=${entity}&limit=15&country=GB`);
+  if (!r.ok) return [];
+  const d = await r.json();
+  return d.results || [];
+}
+
+async function lookupOnce(artist, title, term, firstArtist, work) {
   try {
-    const q = encodeURIComponent(term);
-    const r = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=10&country=GB`);
-    if (!r.ok) return {};
-    const d = await r.json();
-    const na = norm(artist), nt = norm(title.replace(/\s+from the (movie|film|video game|game|tv series|tv show|series|show|musical)\b.*$/i, ""));
+    const na = norm(artist), nt = norm(title), nw = norm(work), nf = norm(firstArtist);
     let best = null, bestScore = -1;
-    for (const x of d.results || []) {
-      const xa = norm(x.artistName), xt = norm(x.trackName);
+    for (const x of await search(term, "song")) {
+      const xa = norm(x.artistName), xt = norm(x.trackName), xc = norm(x.collectionName);
       let sc = 0;
-      const nf = norm(firstArtist);
       if (xa === na) sc += 4; else if (xa.includes(na) || na.includes(xa)) sc += 3; else if (nf && xa.includes(nf)) sc += 3; else if (na.split(" ")[0] && xa.includes(na.split(" ")[0])) sc += 1;
-      if (xt === nt) sc += 4; else if (xt.includes(nt) || nt.includes(xt)) sc += 2; else if (overlap(xt, nt) >= 0.6) sc += 2;
-      if (/karaoke|tribute|made famous|in the style/i.test(x.artistName + " " + x.collectionName)) sc -= 5;
+      if (xt === nt) sc += 4; else if (nt && (xt.includes(nt) || nt.includes(xt))) sc += 2; else if (overlap(xt, nt) >= 0.6) sc += 2;
+      if (nw && (xt.includes(nw) || xc.includes(nw))) sc += 3;
+      if (/karaoke|tribute|made famous|in the style|piano version|cover/i.test(x.artistName + " " + x.collectionName)) sc -= 5;
       if (sc > bestScore) { bestScore = sc; best = x; }
     }
     if (!best || bestScore < 5) return {};
     return {
       art: (best.artworkUrl100 || "").replace(/\/\d+x\d+bb\./, "/600x600bb."),
       apple: best.trackViewUrl || "",
+      album: best.collectionName || "",
+      year: (best.releaseDate || "").slice(0, 4),
+    };
+  } catch (e) { return {}; }
+}
+
+// Last resort: the film / show's soundtrack album cover.
+async function albumOnce(work, firstArtist) {
+  try {
+    const nw = norm(work), nf = norm(firstArtist);
+    let best = null, bestScore = -1;
+    for (const term of [`${work} soundtrack`, `${firstArtist} ${work}`]) {
+      for (const x of await search(term, "album")) {
+        const xc = norm(x.collectionName), xa = norm(x.artistName);
+        if (!xc.includes(nw)) continue;
+        let sc = 1;
+        if (nf && xa.includes(nf)) sc += 3;
+        if (/soundtrack|score|music from|original|theme/i.test(x.collectionName)) sc += 2;
+        if (/karaoke|tribute|piano|cover|lullab/i.test(x.artistName + " " + x.collectionName)) sc -= 5;
+        if (sc > bestScore) { bestScore = sc; best = x; }
+      }
+      if (bestScore >= 3) break;
+    }
+    if (!best || bestScore < 3) return {};
+    return {
+      art: (best.artworkUrl100 || "").replace(/\/\d+x\d+bb\./, "/600x600bb."),
+      apple: best.collectionViewUrl || "",
       album: best.collectionName || "",
       year: (best.releaseDate || "").slice(0, 4),
     };
@@ -128,11 +173,11 @@ export async function poll() {
   // try again for earlier songs that came through without a cover (at most 2 per check)
   let tries = 0;
   for (const s of state.recent) {
-    if (tries >= 2) break;
-    if (s.art || (s.tries || 0) >= 3) continue;
+    if (tries >= 3) break;
+    if (s.art || (s.tries2 || 0) >= 3) continue;
     tries++;
     const info = await lookup(s.artist, s.title);
-    s.tries = (s.tries || 0) + 1;
+    s.tries2 = (s.tries2 || 0) + 1;
     if (info.art) Object.assign(s, info);
   }
   await st.setJSON(KEY, state);

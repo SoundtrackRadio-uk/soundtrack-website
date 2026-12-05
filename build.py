@@ -15,7 +15,7 @@ from legal import TERMS, PRIVACY
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, 'site')
-O = 'https://www.soundtrackradio.co.uk'
+O = 'https://soundtrackradio.co.uk'
 STREAM = 'https://stream.rcs.revma.com/nep4pkyctncwv'
 GA = 'G-12BD0NR380'
 EMAIL = 'info@soundtrackradio.world'
@@ -92,13 +92,33 @@ os.makedirs(CDIR, exist_ok=True)
 import sys
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from styleimg import style as style_photo
+import time, urllib.parse as _up
+
+
+def fetch_photo(ph):
+    """Wikimedia: ask for a 1200px copy (quicker than the full file) and retry politely if it is busy."""
+    name = _up.unquote(ph['src'].split('/')[-1])
+    if '/thumb/' in ph['src']:
+        name = _up.unquote(ph['src'].split('/')[-2])
+    urls = ['https://commons.wikimedia.org/wiki/Special:FilePath/' + _up.quote(name) + '?width=1200', ph['src']]
+    last = None
+    for attempt in range(4):
+        for u in urls:
+            try:
+                return get(u, 90)
+            except Exception as e:
+                last = e
+        time.sleep(4 * (attempt + 1))
+    raise last
+
+
 for slug, ph in PHOTOS.items():
     dest = os.path.join(CDIR, slug + '.jpg')
     if os.path.exists(dest):
         continue
     try:
         from PIL import Image
-        im = Image.open(io.BytesIO(get(ph['src'], 120)))
+        im = Image.open(io.BytesIO(fetch_photo(ph)))
         if min(im.size) < 500 and not ph.get('crop'):
             print('photo too small, left out:', slug, im.size)
             continue
@@ -107,6 +127,7 @@ for slug, ph in PHOTOS.items():
         print('photo', slug, 'face' if found else 'no face found', side)
     except Exception as e:
         print('no photo for', slug, e)
+    time.sleep(1)
 
 
 def cphoto(slug):

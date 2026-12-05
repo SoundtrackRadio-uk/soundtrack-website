@@ -19,8 +19,13 @@ def face_box(im):
     return None
 
 
-def square_crop(im):
+def square_crop(im, crop=None):
     w, h = im.size
+    if crop:   # hand-checked crop: centre x, centre y (fractions of the picture), side (fraction of the shorter edge)
+        cx, cy, frac = crop
+        side = int(min(w, h) * frac)
+        left = int(min(max(cx * w - side / 2, 0), w - side)); top = int(min(max(cy * h - side / 2, 0), h - side))
+        return im.crop((left, top, left + side, top + side)), True, side
     f = face_box(im)
     if f:
         fx, fy, fw, fh = f
@@ -34,9 +39,9 @@ def square_crop(im):
     return im.crop((left, top, left + side, top + side)), bool(f), side
 
 
-def style(im, size=800):
+def style(im, size=800, crop=None):
     im = im.convert('RGB')
-    sq, found, side = square_crop(im)
+    sq, found, side = square_crop(im, crop)
     sq = sq.resize((size, size), Image.LANCZOS)
     # warm brand glow at the bottom
     glow = Image.new('RGB', (size, size), (126, 20, 10))

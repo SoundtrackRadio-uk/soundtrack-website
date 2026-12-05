@@ -99,10 +99,10 @@ for slug, ph in PHOTOS.items():
     try:
         from PIL import Image
         im = Image.open(io.BytesIO(get(ph['src'], 120)))
-        if min(im.size) < 500:
+        if min(im.size) < 500 and not ph.get('crop'):
             print('photo too small, left out:', slug, im.size)
             continue
-        out, found, side = style_photo(im)
+        out, found, side = style_photo(im, crop=ph.get('crop'))
         out.save(dest, quality=88)
         print('photo', slug, 'face' if found else 'no face found', side)
     except Exception as e:

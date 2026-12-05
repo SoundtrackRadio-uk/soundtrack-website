@@ -335,7 +335,7 @@ def presenters():
 def composers():
     body = f'''<h1 class="h1">Composers</h1><p class="lead">The stories behind some of the composers you hear on Soundtrack Radio. Pick a composer to find out more.</p>
 {cards(COMP_CARDS, "cards cards--artists")}'''
-    write('/composers/', page('/composers/', 'Composers we play', body, f'Profiles of {len(SHOWN)} composers you hear on Soundtrack Radio, including Hans Zimmer, John Williams, Ennio Morricone, Howard Shore, John Barry and Max Richter.'))
+    write('/composers/', page('/composers/', 'Composers we play', body, f'Profiles of {len(SHOWN)} composers you hear on Soundtrack Radio, including Hans Zimmer, John Williams, Ennio Morricone, Howard Shore, James Horner and Max Richter.'))
     for c in SHOWN:
         path = f'/artist/{c["slug"]}/'
         a = ART.get(c['slug']) or {}

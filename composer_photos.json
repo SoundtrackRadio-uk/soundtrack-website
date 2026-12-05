@@ -144,7 +144,12 @@
   "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/Clint_Mansell.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Clint_Mansell.jpg",
   "artist": "Janearthy",
-  "licence": "CC BY-SA 4.0"
+  "licence": "CC BY-SA 4.0",
+  "crop": [
+   0.5,
+   0.52,
+   0.6
+  ]
  },
  "david-arnold": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/c/c2/David_Arnold_Composer.png",
@@ -181,12 +186,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:Gustavo_Santaolalla.jpg",
   "artist": "Ministerio de Cultura de la Nación",
   "licence": "CC BY-SA 2.0"
- },
- "ramin-djawadi": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ramin_Djawadi_performing_by_Gage_Skidmore.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Ramin_Djawadi_performing_by_Gage_Skidmore.jpg",
-  "artist": "Gage Skidmore",
-  "licence": "CC BY-SA 3.0"
  },
  "john-powell": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/John_Powell_with_his_Score_%28cropped%2C_denoised%29.jpg",

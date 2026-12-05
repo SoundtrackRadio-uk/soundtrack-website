@@ -206,7 +206,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
   <p class="wrap foot__copy">© Atlantic Screen Music.</p>
 </footer>
 <audio id="radio" preload="none"></audio>
-<script>window.SR={{stream:"{STREAM}",ga:"{GA}"}};</script>
+<script>window.SR={{stream:"{STREAM}",ga:"{GA}",cp:{json.dumps({c["name"]: cphoto(c["slug"]) for c in SHOWN}, ensure_ascii=False)}}};</script>
 <script src="/assets/st.js?v={VER}" defer></script>
 </body>
 </html>

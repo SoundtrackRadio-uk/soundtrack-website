@@ -1,5 +1,6 @@
 // Soundtrack Radio – live now playing, read straight from the Revma stream (no AIIR).
 import { getStore } from "@netlify/blobs";
+import PRODUCTION from "./production.mjs";
 
 export const STREAM = "https://stream.rcs.revma.com/nep4pkyctncwv";
 const KEY = "nowplaying";
@@ -8,11 +9,22 @@ const KEEP = 3200; // about 7 days, for the playlist search
 // Things the playout sends that are not songs (adverts, idents, voice links...)
 const JA = /^(a:?d|ads?|advert|this is|you'?re listening|your listening|soundtrack ?radio|soundtrackradio\.(co\.uk|world)|station id|ident|news|weather|travel)$/i;
 const JT = /voice ?only|ad ?break|advert|^sweeper|^jingle|^promo$|^ident|^liner|^news$|soundtrack ?radio|you'?re listening|^id$/i;
+// Station production (fillers, quizzes, adverts, positioning, trailers...) from John's list of 5 Dec 2026,
+// plus anything that looks like one. These never appear as songs.
+const pnorm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const PROD = PRODUCTION.map(pnorm).filter(Boolean);
+const PROD_WORDS = /\b(filler|quiz|screen gaffes|positioning|trailer|promo|demo|adbreak|ias_|news intro|hottakes|this is str|str out of break|str music|soundtrack radio classic|king intro|what ifs|movie magic secrets|recordbreaking|improvised genius|hidden de[a-z]*ils)\b/i;
+export function isProduction(artist, title) {
+  const whole = pnorm(`${artist} ${title}`), t = pnorm(title), a = pnorm(artist);
+  if (PROD_WORDS.test(`${artist} ${title}`)) return true;
+  if (/^(ad|cad|filler|str|zl)$/.test(a)) return true;
+  return PROD.some((p) => p.length > 3 && (whole === p || t === p || whole.startsWith(p) || p.startsWith(whole) && whole.length > 8));
+}
 export function isSong(artist, title) {
   if (!artist || !title) return false;
   if (PRESENTERS.test(artist.trim())) return false;
+  if (isProduction(artist, title)) return false;
   if (JA.test(artist.trim()) || JT.test(title.trim()) || JT.test(artist.trim())) return false;
-
   return true;
 }
 
@@ -186,7 +198,7 @@ export async function poll() {
       delete x.art; delete x.apple; x.tries2 = 0;
     }
   }
-  state.recent = state.recent.filter((x) => !PRESENTERS.test((x.artist || "").trim()));
+  state.recent = state.recent.filter((x) => !PRESENTERS.test((x.artist || "").trim()) && !isProduction(x.artist, x.title));
   // try again for earlier songs that came through without a cover (at most 2 per check)
   let tries = 0;
   for (const s of state.recent) {
@@ -202,5 +214,7 @@ export async function poll() {
 }
 
 export async function read() {
-  return (await store().get(KEY, { type: "json" })) || { recent: [] };
+  const st = (await store().get(KEY, { type: "json" })) || { recent: [] };
+  st.recent = (st.recent || []).filter((x) => isSong(x.artist, x.title));
+  return st;
 }

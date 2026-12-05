@@ -3,6 +3,7 @@
   var SR = window.SR || {}, au = document.getElementById('radio'), $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var cur = null;
+  function pic(s, dflt) { return s.art || ((SR.cp || {})[s.artist]) || dflt; }  /* no cover found: use the composer's photo */
 
   /* ---------- live radio ---------- */
   function playing(on) { document.body.classList.toggle('is-playing', on); var b = $('#listen'); if (b) { b.setAttribute('aria-pressed', on); $('.listen__t', b).textContent = on ? 'Stop' : 'Listen live'; } $$('[data-play]').forEach(function (x) { if (x.classList.contains('btn')) x.textContent = on ? '■ Stop' : '▶ Listen live'; }); }
@@ -16,7 +17,7 @@
   }
   var NM = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
   function meta() {
-    var n = cur || { title: 'Soundtrack Radio', artist: 'The soundtrack to your day' }, art = n.art || location.origin + '/brand/icon-512.png';
+    var n = cur || { title: 'Soundtrack Radio', artist: 'The soundtrack to your day' }, art = pic(n, '/brand/icon-512.png'); if (art.charAt(0) === '/') art = location.origin + art;
     try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: n.title, artist: n.artist + ' · Soundtrack Radio', artwork: [{ src: art, sizes: '512x512' }] }); navigator.mediaSession.setActionHandler('play', play); navigator.mediaSession.setActionHandler('pause', stop); } } catch (e) { }
     try { if (NM) { NM.setMetadata({ title: n.title, artist: n.artist + ' · Soundtrack Radio', artwork: [{ src: art, sizes: '512x512' }] }); NM.setPlaybackState({ playbackState: au.paused ? 'paused' : 'playing' }); NM.setActionHandler({ action: 'play' }, play); NM.setActionHandler({ action: 'pause' }, stop); } } catch (e) { }
   }
@@ -28,15 +29,15 @@
     return '<a target="_blank" rel="noopener" href="' + esc(ap) + '">Apple Music</a><a target="_blank" rel="noopener" href="https://www.amazon.co.uk/s?k=' + q(s) + '&i=digital-music">Amazon</a><a target="_blank" rel="noopener" href="https://open.spotify.com/search/' + q(s) + '">Spotify</a>';
   }
   function when(s) { try { return new Date(s.at).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).replace(' ', ''); } catch (e) { return ''; } }
-  function card(s) { var a = s.art || '/brand/icon-512.png'; return '<li class="song"><img loading="lazy" alt="" src="' + esc(a) + '" onerror="this.onerror=null;this.src=\'/brand/icon-512.png\'"><div><time>' + esc(when(s)) + '</time><b>' + esc(s.title) + '</b><span>' + esc(s.artist) + '</span><span class="buy">' + buy(s) + '</span></div></li>'; }
+  function card(s) { var a = pic(s, '/brand/icon-512.png'); return '<li class="song"><img loading="lazy" alt="" src="' + esc(a) + '" onerror="this.onerror=null;this.src=\'/brand/icon-512.png\'"><div><time>' + esc(when(s)) + '</time><b>' + esc(s.title) + '</b><span>' + esc(s.artist) + '</span><span class="buy">' + buy(s) + '</span></div></li>'; }
   var last = '';
   function show(d) {
     var list = (d && d.recent) || []; if (!list.length) return;
     var n = list[0]; cur = n; var key = n.artist + '|' + n.title;
     if (key !== last) {
       last = key;
-      var np = $('#np'); if (np) { np.hidden = false; $('#np-title').textContent = n.title; $('#np-artist').textContent = n.artist; $('#np-art').src = n.art || '/brand/icon-192.png'; }
-      [['hn', 'hn'], ['pl', 'pl']].forEach(function (p) { var t = $('#' + p[0] + '-title'); if (t) { t.textContent = n.title; $('#' + p[0] + '-artist').textContent = n.artist; $('#' + p[0] + '-art').src = n.art || '/brand/icon-512.png'; $('#' + p[0] + '-buy').innerHTML = buy(n); } });
+      var np = $('#np'); if (np) { np.hidden = false; $('#np-title').textContent = n.title; $('#np-artist').textContent = n.artist; $('#np-art').src = pic(n, '/brand/icon-192.png'); }
+      [['hn', 'hn'], ['pl', 'pl']].forEach(function (p) { var t = $('#' + p[0] + '-title'); if (t) { t.textContent = n.title; $('#' + p[0] + '-artist').textContent = n.artist; $('#' + p[0] + '-art').src = pic(n, '/brand/icon-512.png'); $('#' + p[0] + '-buy').innerHTML = buy(n); } });
       if (!au.paused) meta();
     }
     var r = $('#recent'); if (r) r.innerHTML = list.slice(1, 13).map(card).join('');

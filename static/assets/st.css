@@ -268,3 +268,6 @@ select:focus,input:focus,textarea:focus{border-color:var(--terra);outline:0}
 .fbtn--line{background:transparent;border-color:#DD6215;color:#fff!important}
 .fbtn--line:hover{background:#DD6215}
 .foot img{display:block;margin-bottom:12px}
+/* "The soundtrack to your day" always on one line, sized to fit its box */
+.hero__txt{container-type:inline-size}
+.hero__txt h1{white-space:nowrap;font-size:min(3.4rem,7.3cqw)!important;line-height:1.05}

@@ -77,6 +77,7 @@ for c in COMPOSERS:
     if ART.get(c['slug']):
         continue
     try:
+        if os.environ.get('NO_PHOTOS'): continue
         d = json.loads(get('https://itunes.apple.com/search?' + urllib.parse.urlencode({'term': c['search'], 'media': 'music', 'entity': 'album', 'country': 'GB', 'limit': 5}), 20))
         for x in d.get('results', []):
             if c['name'].split()[-1].lower() in (x.get('artistName', '') + ' ' + x.get('collectionName', '')).lower():
@@ -114,7 +115,7 @@ def fetch_photo(ph):
 
 for slug, ph in PHOTOS.items():
     dest = os.path.join(CDIR, slug + '.jpg')
-    if os.path.exists(dest):
+    if os.path.exists(dest) or os.environ.get('NO_PHOTOS'):
         continue
     try:
         from PIL import Image

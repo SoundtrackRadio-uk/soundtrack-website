@@ -29,13 +29,14 @@ PRESENTERS = [
         ],
     },
     {
-        'slug': '/john-dash/', 'name': 'John Dash', 'img': None,
-        'short': 'More than 30 years in radio, from Piccadilly Radio in Manchester to Radio Clyde.',
+        'slug': '/john-dash/', 'name': 'John Dash', 'img': 'john-dash.jpg',
+        'short': "From Ennio Morricone to Koji Kondo – every track we play started life as part of a story.",
         'body': [
-            "John Dash has spent more than 30 years in radio. He was programme director of Piccadilly Radio in Manchester in the mid-1990s, and over the years has programmed stations including Red Dragon, Galaxy 101 and Wave 105.",
-            "He went on to be group programme director for UTV Media's local stations, programme director of Radio Clyde in Glasgow, and content director for Bauer's stations in Yorkshire, including Radio Aire, Viking FM and Hallam FM.",
-            "John is a Fellow of the Radio Academy, where he has also served as chief executive and deputy chair. Today he runs John Dash Media, which looks after Soundtrack Radio for Atlantic Screen Music.",
-            "If you'd like to get in touch, please use the form on our contact page.",
+            "I've spent more than 30 years in radio, and I've never worked on a station quite like this one.",
+            "Every track we play started life as part of a story – a film, a TV drama or a video game – and yet so much of it stands on its own. You might hear Ennio Morricone's \u201cOnce Upon a Time in the West\u201d, then Joe Hisaishi's music for Spirited Away, then something from Hildur Guðnadóttir or the latest game soundtrack. Somehow it all belongs together.",
+            "That's what I love about Soundtrack Radio. It can take you somewhere else for a few minutes, help you switch off at the end of a long day, or remind you of a film you haven't thought about in years.",
+            "If there's a soundtrack you'd love to hear, tell us – use the form on our contact page or WhatsApp us.",
+            "Thank you for listening, John.",
         ],
     },
 ]
@@ -237,3 +238,9 @@ COMPOSERS += [
        "Yoko Shimomura is a Japanese composer and one of the best-known women in video game music.",
        "She wrote the music for Street Fighter II and the Kingdom Hearts series, as well as Final Fantasy XV."),
 ]
+
+# Longer profiles (5 Dec 2026) replace the short ones where written
+from bios import BIOS as _BIOS
+for _c2 in COMPOSERS:
+    if _c2['slug'] in _BIOS:
+        _c2['body'] = _BIOS[_c2['slug']]

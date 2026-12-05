@@ -89,22 +89,22 @@ json.dump(ART, open(ART_CACHE, 'w'), indent=1)
 PHOTOS = json.load(open(os.path.join(ROOT, 'composer_photos.json')))
 CDIR = os.path.join(ROOT, 'static', 'media', 'composers')
 os.makedirs(CDIR, exist_ok=True)
+import sys
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from styleimg import style as style_photo
 for slug, ph in PHOTOS.items():
     dest = os.path.join(CDIR, slug + '.jpg')
     if os.path.exists(dest):
         continue
     try:
         from PIL import Image
-        im = Image.open(io.BytesIO(get(ph['src'], 60))).convert('RGB')
-        w, h = im.size
-        side = min(w, h)
-        left = (w - side) // 2
-        top = 0 if h > w else 0          # portraits: keep the top (the face), landscapes: centre
-        if h > w:
-            top = max(0, min(int((h - side) * 0.15), h - side))
-        im = im.crop((left, top, left + side, top + side)).resize((600, 600), Image.LANCZOS)
-        im.save(dest, quality=86)
-        print('photo', slug)
+        im = Image.open(io.BytesIO(get(ph['src'], 120)))
+        if min(im.size) < 500:
+            print('photo too small, left out:', slug, im.size)
+            continue
+        out, found, side = style_photo(im)
+        out.save(dest, quality=88)
+        print('photo', slug, 'face' if found else 'no face found', side)
     except Exception as e:
         print('no photo for', slug, e)
 
@@ -114,11 +114,13 @@ def cphoto(slug):
 
 
 def comp_img(c):
-    if cphoto(c['slug']):
-        return cphoto(c['slug'])
-    if c['slug'] == 'anthony-willis':
-        return M('6a74d369053e618aea6.jpg')
-    return (ART.get(c['slug']) or {}).get('img') or ICON
+    return cphoto(c['slug'])
+
+
+# Composers without a good photo are left off the site until one is found (John, 5 Dec 2026)
+SHOWN = [c for c in COMPOSERS if cphoto(c['slug'])]
+HIDDEN = [c for c in COMPOSERS if not cphoto(c['slug'])]
+print('composers shown:', len(SHOWN), '– left out (no photo):', ', '.join(c['name'] for c in HIDDEN) or 'none')
 
 
 # ---------------------------------------------------------------- layout
@@ -196,8 +198,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
   <div class="wrap foot__in">
     <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music, 24 hours a day.</p></div>
     <div><h2>Talk to us</h2>
-    <p class="foot__btns"><a class="fbtn" href="/contact-us/">Get in touch</a> <a class="fbtn fbtn--wa" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a></p>
-    <p class="foot__btns"><a class="fbtn fbtn--fb" href="{SOCIAL['facebook']}" rel="noopener">Facebook</a> <a class="fbtn fbtn--ig" href="{SOCIAL['instagram']}" rel="noopener">Instagram</a></p></div>
+    <p class="foot__btns"><a class="fbtn" href="/contact-us/">Get in touch</a><a class="fbtn" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a><a class="fbtn fbtn--line" href="{SOCIAL['facebook']}" rel="noopener">Facebook</a><a class="fbtn fbtn--line" href="{SOCIAL['instagram']}" rel="noopener">Instagram</a></p></div>
     <div><h2>The small print</h2><ul>
       <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-and-conditions/">Terms and conditions</a></li>
       <li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
@@ -228,9 +229,9 @@ def cards(items, cls='cards'):
 PRES_CARDS = [{'href': p['slug'], 'title': p['name'], 'desc': p['short'], 'img': M(p['img']) if p.get('img') else ICON} for p in PRESENTERS]
 INT_CARDS = [{'href': i['slug'], 'title': i['name'], 'desc': i['short'], 'img': M(i['img'])} for i in INTERVIEWS]
 COMP_CARDS = sorted([{'href': f'/artist/{c["slug"]}/', 'title': c['name'], 'desc': c['known'], 'img': comp_img(c)}
-                     for c in COMPOSERS], key=lambda c: c['title'].split()[-1])
-HOME_COMPOSERS = ['hans-zimmer', 'john-williams', 'ennio-morricone', 'howard-shore', 'james-horner', 'john-barry', 'max-richter', 'danny-elfman', 'alexandre-desplat', 'hildur-gudnadottir']
-HOME_CARDS = [next(x for x in COMP_CARDS if x['href'] == f'/artist/{h}/') for h in HOME_COMPOSERS]
+                     for c in SHOWN], key=lambda c: c['title'].split()[-1])
+HOME_COMPOSERS = ['hans-zimmer', 'john-williams', 'ennio-morricone', 'howard-shore', 'james-horner', 'michael-giacchino', 'max-richter', 'danny-elfman', 'alexandre-desplat', 'hildur-gudnadottir']
+HOME_CARDS = [x for h in HOME_COMPOSERS for x in COMP_CARDS if x['href'] == f'/artist/{h}/'][:10]
 
 
 # ---------------------------------------------------------------- home
@@ -313,20 +314,13 @@ def presenters():
 def composers():
     body = f'''<h1 class="h1">Composers</h1><p class="lead">The stories behind some of the composers you hear on Soundtrack Radio. Pick a composer to find out more.</p>
 {cards(COMP_CARDS, "cards cards--artists")}'''
-    write('/composers/', page('/composers/', 'Composers we play', body, f'Profiles of {len(COMPOSERS)} composers you hear on Soundtrack Radio, including Hans Zimmer, John Williams, Ennio Morricone, Howard Shore, John Barry and Max Richter.'))
-    for c in COMPOSERS:
+    write('/composers/', page('/composers/', 'Composers we play', body, f'Profiles of {len(SHOWN)} composers you hear on Soundtrack Radio, including Hans Zimmer, John Williams, Ennio Morricone, Howard Shore, John Barry and Max Richter.'))
+    for c in SHOWN:
         path = f'/artist/{c["slug"]}/'
         a = ART.get(c['slug']) or {}
         ph = PHOTOS.get(c['slug'])
-        if cphoto(c['slug']) and ph:
-            img = (f'<img class="portrait" src="{cphoto(c["slug"])}" alt="{esc(c["name"])}">'
-                   f'<p class="credit">Photo: {esc(ph["artist"])}, <a href="{esc(ph["page"])}" rel="noopener">{esc(ph["licence"])}</a>, via Wikimedia Commons</p>')
-        elif c['slug'] == 'anthony-willis':
-            img = f'<img class="portrait" src="{M("6a74d369053e618aea6.jpg")}" alt="{esc(c["name"])}">'
-        elif a.get('img'):
-            img = f'<img class="portrait" src="{a["img"]}" alt="{esc(a.get("album", c["name"]))} album cover"><p class="credit">Album cover: {esc(a.get("album", ""))}</p>'
-        else:
-            img = ''
+        img = (f'<img class="portrait" src="{cphoto(c["slug"])}" alt="{esc(c["name"])}" width="800" height="800">'
+               f'<p class="credit">Photo: {esc(ph["artist"])}, <a href="{esc(ph["page"])}" rel="noopener">{esc(ph["licence"])}</a>, via Wikimedia Commons</p>')
         paras = ''.join(f'<p>{esc(x)}</p>' for x in c['body'])
         extra = f'<p><a class="btn" href="{c["interview"]}">Listen to the interview</a></p>' if c.get('interview') else ''
         if a.get('apple'):
@@ -408,6 +402,7 @@ shutil.copytree(os.path.join(ROOT, 'static'), SITE)
 home(); listen_again(); presenters(); composers(); player_page(); played_page(); contact_page(); text_pages()
 os.replace(os.path.join(SITE, '404', 'index.html'), os.path.join(SITE, '404.html')); os.rmdir(os.path.join(SITE, '404'))
 
+open(os.path.join(SITE, '_redirects'), 'w').write(''.join(f'/artist/{c["slug"]}/* /composers/ 302\n' for c in HIDDEN))
 urls = [p for p in BUILT if p not in ('/thank-you/', '/app/', '/404/')]
 open(os.path.join(SITE, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                                     ''.join(f'<url><loc>{O}{p}</loc></url>\n' for p in urls) + '</urlset>\n')

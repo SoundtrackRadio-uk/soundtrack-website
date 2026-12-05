@@ -12,10 +12,10 @@
   "licence": "CC BY-SA 3.0"
  },
  "john-williams": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/a/a4/John_Williams_2024.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:John_Williams_2024.jpg",
-  "artist": "Lindseysharpe",
-  "licence": "CC BY-SA 4.0"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/5/5d/John_Williams_with_Boston_Pops-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:John_Williams_with_Boston_Pops-1.jpg",
+  "artist": "Chris Devers",
+  "licence": "CC BY-SA 2.0"
  },
  "hans-zimmer": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Hans-Zimmer-profile.jpg",
@@ -23,34 +23,16 @@
   "artist": "ColliderVideo",
   "licence": "CC BY 3.0"
  },
- "bernard-herrmann": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Bernard-Herrmann.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Bernard-Herrmann.jpg",
-  "artist": "Unknown photographer",
-  "licence": "Public domain"
- },
- "john-barry": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f8/John-barry-2006.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:John-barry-2006.jpg",
-  "artist": "Geoff Leonard (derivative work: Impy4ever)",
-  "licence": "CC BY-SA 1.0"
- },
  "howard-shore": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Howard_Shore%2C_Canadian_Film_Centre%2C_2013-1.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Howard_Shore%2C_Canadian_Film_Centre%2C_2013-1.jpg",
   "artist": "Sam Santos, Canadian Film Centre",
   "licence": "CC BY 2.0"
  },
- "thomas-newman": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Thomas_Newman.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Thomas_Newman.jpg",
-  "artist": "Simon Fernandez",
-  "licence": "CC BY 2.0"
- },
  "jerry-goldsmith": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/4/47/Jerry_Goldsmith_2.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Jerry_Goldsmith_2.jpg",
-  "artist": "fuxoft",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Jerry_Goldsmith_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jerry_Goldsmith_1.jpg",
+  "artist": "Frantisek Fuka",
   "licence": "CC BY-SA 2.0"
  },
  "james-horner": {
@@ -113,12 +95,6 @@
   "artist": "PhilipRomano",
   "licence": "CC BY-SA 4.0"
  },
- "vangelis": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/5/53/VangelisElGrecopremiereDE2.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:VangelisElGrecopremiereDE2.jpg",
-  "artist": "NikolasforWiki",
-  "licence": "CC BY-SA 3.0"
- },
  "nobuo-uematsu": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Nobuo_uematsu_001.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Nobuo_uematsu_001.jpg",
@@ -131,17 +107,11 @@
   "artist": "Anton V. Shpigunov",
   "licence": "CC BY-SA 4.0"
  },
- "nino-rota": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/0/02/Nino_Rota.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Nino_Rota.jpg",
-  "artist": "Unknown author",
-  "licence": "CC BY-SA 4.0"
- },
  "koji-kondo": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/2/22/SNW_Recording_%28cropped%29.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:SNW_Recording_%28cropped%29.jpg",
-  "artist": "Lupolele",
-  "licence": "CC BY-SA 4.0"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Koji_Kondo_E3_2006_%283x4_cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Koji_Kondo_E3_2006_%283x4_cropped%29.jpg",
+  "artist": "Vincent Diamante",
+  "licence": "CC BY-SA 2.0"
  },
  "yoko-shimomura": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/3/34/Game_Developers_Choice_Awards_2024_-_Yoko_Shimomura_-_03_%28cropped%29.jpg",
@@ -156,10 +126,10 @@
   "licence": "Public domain"
  },
  "clint-mansell": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/5/58/ClintMansellAndSonusQuartet2009_fragment.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:ClintMansellAndSonusQuartet2009_fragment.jpg",
-  "artist": "Graham Racher",
-  "licence": "CC BY-SA 2.0"
+  "src": "https://upload.wikimedia.org/wikipedia/commons/d/df/Clint_Mansell.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Clint_Mansell.jpg",
+  "artist": "Janearthy",
+  "licence": "CC BY-SA 4.0"
  },
  "david-arnold": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/c/c2/David_Arnold_Composer.png",
@@ -198,9 +168,9 @@
   "licence": "CC BY-SA 2.0"
  },
  "ramin-djawadi": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/2/24/Ramin_Djawadi.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Ramin_Djawadi.jpg",
-  "artist": "Unknown09111",
+  "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Ramin_Djawadi_performing_by_Gage_Skidmore.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ramin_Djawadi_performing_by_Gage_Skidmore.jpg",
+  "artist": "Gage Skidmore",
   "licence": "CC BY-SA 3.0"
  },
  "john-powell": {
@@ -215,12 +185,6 @@
   "artist": "Carstor",
   "licence": "CC BY 4.0"
  },
- "lorne-balfe": {
-  "src": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Lorne_Balfe.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Lorne_Balfe.jpg",
-  "artist": "International Labour Organization",
-  "licence": "CC BY 2.0"
- },
  "daniel-pemberton": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/6/67/Daniel_Pemberton_at_2026_SXSW_London_01.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Daniel_Pemberton_at_2026_SXSW_London_01.jpg",
@@ -232,5 +196,11 @@
   "page": "https://commons.wikimedia.org/wiki/File:Austin_Wintory%2C_GDC_2024_%28D3_KT2_3297%29_%28cropped%29.jpg",
   "artist": "Official GDC",
   "licence": "CC BY 2.0"
+ },
+ "anthony-willis": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Anthony_Willis_-_2026_Tribeca_Festival.jpg/2000px-Anthony_Willis_-_2026_Tribeca_Festival.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Anthony_Willis_-_2026_Tribeca_Festival.jpg",
+  "artist": "Jorge Jaramillo",
+  "licence": "CC BY-SA 4.0"
  }
 }

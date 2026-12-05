@@ -28,6 +28,16 @@ PRESENTERS = [
             "Thank you for listening, Matt.",
         ],
     },
+    {
+        'slug': '/john-dash/', 'name': 'John Dash', 'img': None,
+        'short': 'More than 30 years in radio, from Piccadilly Radio in Manchester to Radio Clyde.',
+        'body': [
+            "John Dash has spent more than 30 years in radio. He was programme director of Piccadilly Radio in Manchester in the mid-1990s, and over the years has programmed stations including Red Dragon, Galaxy 101 and Wave 105.",
+            "He went on to be group programme director for UTV Media's local stations, programme director of Radio Clyde in Glasgow, and content director for Bauer's stations in Yorkshire, including Radio Aire, Viking FM and Hallam FM.",
+            "John is a Fellow of the Radio Academy, where he has also served as chief executive and deputy chair. Today he runs John Dash Media, which looks after Soundtrack Radio for Atlantic Screen Music.",
+            "If you'd like to get in touch, please use the form on our contact page.",
+        ],
+    },
 ]
 
 # Newest first
@@ -97,15 +107,133 @@ ABOUT = '''
 <h3>Our mission</h3>
 <p>To bring the world's most beautiful screen music to listeners in a way that brings calm, reflection and inspiration, and to deepen appreciation of composers and their work.</p>
 <h3>Who we are</h3>
-<p>Soundtrack Radio is owned by Atlantic Screen Music and run by John Dash Media. Our jingles were created by film composer Hugo de Chaire.</p>
+<p>Soundtrack Radio is owned by Atlantic Screen Music. Our jingles were created by film composer Hugo de Chaire.</p>
 <h3>Listen</h3>
-<p>On this website, on our free app for iPhone and Android, or on Amazon Alexa.</p>
+<p>On this website, on our free app for iPhone and Android, or on smart speakers.</p>
 <p><a class="btn" href="/player/">Listen live</a></p>
 <h2>Frequently asked questions</h2>
 <details><summary>What is Soundtrack Radio?</summary><p>Soundtrack Radio is a UK radio station playing music from film, television and video games 24 hours a day. It launched on 31 October 2025 to celebrate the art of the soundtrack composer.</p></details>
-<details><summary>Who is behind Soundtrack Radio?</summary><p>Soundtrack Radio is owned by Atlantic Screen Music, the film and TV score specialists, and run by John Dash Media.</p></details>
-<details><summary>How can I listen?</summary><p>Listen live on this website, on the free Soundtrack Radio app for iPhone and Android, or on Amazon Alexa.</p></details>
+<details><summary>Who is behind Soundtrack Radio?</summary><p>Soundtrack Radio is owned by Atlantic Screen Music, the film and TV score specialists.</p></details>
+<details><summary>How can I listen?</summary><p>Listen live on this website, on the free Soundtrack Radio app for iPhone and Android, or on smart speakers.</p></details>
 <details><summary>What music do you play?</summary><p>Orchestral and cinematic scores from film and TV, video game soundtracks and anime music, from classic movie themes to the latest releases.</p></details>
-<details><summary>Who are the presenters?</summary><p>Steve Orchard, Chairman of Atlantic Screen Group and a former Classic FM Programme Director, and Matt Jamison.</p></details>
-<details><summary>How do I get in touch or suggest a soundtrack?</summary><p>Use the form on our <a href="/contact-us/">contact page</a>, or message us on Facebook or Instagram, where we are @soundtrackradiouk.</p></details>
+<details><summary>Who are the presenters?</summary>
+<p><a href="/steve-orchard/">Steve Orchard</a> is Chairman of Atlantic Screen Group and a former Programme Director of Classic FM. Soundtrack Radio was years in the planning for him, and he hosts our composer interviews.</p>
+<p><a href="/matt-jamison/">Matt Jamison</a> has spent more than 30 years working in radio. He fell in love with film music watching The Godfather on a little black and white TV on a family holiday on the Isle of Skye, and jumped at the chance to bring his two passions together.</p>
+<p><a href="/john-dash/">John Dash</a> has more than 30 years in radio, including running Piccadilly Radio in Manchester and Radio Clyde in Glasgow. He is a Fellow of the Radio Academy.</p></details>
+<details><summary>How do I get in touch?</summary><p>Use the form on our <a href="/contact-us/">contact page</a>, WhatsApp us, or message us on Facebook or Instagram, where we are @soundtrackradiouk.</p></details>
 '''
+
+# More composers (added Sat 5 Dec 2026) – written in our own words.
+def _c(slug, name, search, known, *body, wiki=None):
+    return {'slug': slug, 'name': name, 'search': search, 'known': known, 'body': list(body), 'wiki': wiki or name.replace(' ', '_')}
+
+COMPOSERS += [
+    _c('james-horner', 'James Horner', 'James Horner Titanic', 'Titanic, Braveheart, Apollo 13',
+       "James Horner (1953–2015) was an American composer with a gift for big, heartfelt melodies. He often used Celtic pipes and choirs to give his music its sweeping feel.",
+       "His scores include Braveheart, Apollo 13, Avatar and Titanic, which won him two Oscars – one for the score and one for the song My Heart Will Go On."),
+    _c('howard-shore', 'Howard Shore', 'Howard Shore Fellowship of the Ring', 'The Lord of the Rings, The Hobbit',
+       "Howard Shore is a Canadian composer who spent years as the musical director of Saturday Night Live before working closely with director David Cronenberg.",
+       "He is best known for his music for Peter Jackson’s The Lord of the Rings trilogy, which won him three Oscars, and for The Hobbit films. He also wrote the music for The Silence of the Lambs."),
+    _c('thomas-newman', 'Thomas Newman', 'Thomas Newman American Beauty', 'The Shawshank Redemption, Finding Nemo, Skyfall',
+       "Thomas Newman comes from one of Hollywood’s great musical families – his father Alfred Newman wrote the famous 20th Century Fox fanfare.",
+       "His delicate, shimmering style can be heard in The Shawshank Redemption, American Beauty, Finding Nemo, WALL-E, 1917 and the James Bond films Skyfall and Spectre."),
+    _c('alan-silvestri', 'Alan Silvestri', 'Alan Silvestri Back to the Future', 'Back to the Future, Forrest Gump, Avengers',
+       "Alan Silvestri is an American composer whose long partnership with director Robert Zemeckis began with Romancing the Stone.",
+       "Their films together include the Back to the Future trilogy, Who Framed Roger Rabbit and Forrest Gump. He also wrote the music for Predator and the Avengers films."),
+    _c('james-newton-howard', 'James Newton Howard', 'James Newton Howard Hunger Games', 'The Hunger Games, The Sixth Sense, Fantastic Beasts',
+       "James Newton Howard started out as a keyboard player with Elton John’s band before turning to film music.",
+       "His many scores include Pretty Woman, The Sixth Sense, King Kong, The Hunger Games films and the Fantastic Beasts series, and he worked with Hans Zimmer on Batman Begins and The Dark Knight."),
+    _c('michael-giacchino', 'Michael Giacchino', 'Michael Giacchino Up', 'Up, The Incredibles, Lost',
+       "Michael Giacchino began his career writing music for video games, including the Medal of Honor series, before moving into TV and film.",
+       "He wrote the music for the TV series Lost and for Pixar’s The Incredibles, Ratatouille and Up, which won him an Oscar. He has also scored Star Trek, Rogue One and The Batman."),
+    _c('alexandre-desplat', 'Alexandre Desplat', 'Alexandre Desplat Grand Budapest Hotel', 'The Grand Budapest Hotel, The Shape of Water',
+       "Alexandre Desplat is a French composer known for elegant, finely detailed music. He worked in French cinema for many years before his international breakthrough.",
+       "He won Oscars for The Grand Budapest Hotel and The Shape of Water, and his other scores include The King’s Speech, The Queen and the last two Harry Potter films."),
+    _c('ludwig-goransson', 'Ludwig Göransson', 'Ludwig Goransson Oppenheimer', 'Oppenheimer, Black Panther, The Mandalorian',
+       "Ludwig Göransson is a Swedish composer and producer who works in film, television and pop music.",
+       "He won Oscars for Black Panther and Oppenheimer, wrote the music for Tenet and the Creed films, and created the theme for The Mandalorian."),
+    _c('hildur-gudnadottir', 'Hildur Guðnadóttir', 'Hildur Gudnadottir Joker', 'Joker, Chernobyl',
+       "Hildur Guðnadóttir is an Icelandic cellist and composer whose dark, haunting music is built around her own cello playing.",
+       "She won an Oscar for Joker and an Emmy for the TV drama Chernobyl, and also wrote the music for Women Talking and Tár."),
+    _c('rachel-portman', 'Rachel Portman', 'Rachel Portman Chocolat', 'Emma, Chocolat, The Cider House Rules',
+       "Rachel Portman is an English composer who made history in 1997 as the first woman to win the Oscar for best original score, for Emma.",
+       "Her warm, lyrical scores also include The Cider House Rules, Chocolat and Never Let Me Go."),
+    _c('jerry-goldsmith', 'Jerry Goldsmith', 'Jerry Goldsmith Alien', 'Alien, Star Trek, Planet of the Apes',
+       "Jerry Goldsmith (1929–2004) was one of the most inventive American film composers, happy to try unusual instruments and sounds.",
+       "His scores include Planet of the Apes, Chinatown, Alien, Poltergeist and several Star Trek films, and he won an Oscar for The Omen."),
+    _c('john-barry', 'John Barry', 'John Barry Out of Africa', 'James Bond, Out of Africa, Dances with Wolves',
+       "John Barry (1933–2011) was born in York and became one of Britain’s greatest film composers. He shaped the sound of James Bond, working on eleven of the films.",
+       "He won five Oscars, including for Born Free, Out of Africa and Dances with Wolves."),
+    _c('bernard-herrmann', 'Bernard Herrmann', 'Bernard Herrmann Vertigo', 'Psycho, Vertigo, Citizen Kane',
+       "Bernard Herrmann (1911–1975) was an American composer who wrote the music for Orson Welles’s Citizen Kane.",
+       "He is best remembered for his work with Alfred Hitchcock – Vertigo, North by Northwest and the famous shrieking strings of Psycho. His last score was Taxi Driver."),
+    _c('vangelis', 'Vangelis', 'Vangelis Chariots of Fire', 'Chariots of Fire, Blade Runner',
+       "Vangelis (1943–2022) was a Greek composer who taught himself music and became a pioneer of the synthesiser.",
+       "His theme for Chariots of Fire won an Oscar and topped the charts, and his music for Blade Runner is one of the most influential electronic film scores ever written."),
+    _c('ramin-djawadi', 'Ramin Djawadi', 'Ramin Djawadi Game of Thrones', 'Game of Thrones, Westworld, Iron Man',
+       "Ramin Djawadi is a German-Iranian composer who began his career working with Hans Zimmer.",
+       "He wrote the music for the first Iron Man film, but is best known for television – Game of Thrones, House of the Dragon and Westworld."),
+    _c('harry-gregson-williams', 'Harry Gregson-Williams', 'Harry Gregson-Williams Narnia', 'Shrek, The Chronicles of Narnia, Metal Gear Solid',
+       "Harry Gregson-Williams is an English composer who was a choirboy at St John’s College, Cambridge, before moving into film music.",
+       "He has written the music for the Shrek films, The Chronicles of Narnia, Kingdom of Heaven and The Martian, as well as the Metal Gear Solid video games."),
+    _c('patrick-doyle', 'Patrick Doyle', 'Patrick Doyle Sense and Sensibility', 'Henry V, Sense and Sensibility, Brave',
+       "Patrick Doyle is a Scottish composer and actor from South Lanarkshire who made his name working with Kenneth Branagh, starting with Henry V.",
+       "His scores include Sense and Sensibility, Harry Potter and the Goblet of Fire, Thor and Disney Pixar’s Brave."),
+    _c('david-arnold', 'David Arnold', 'David Arnold Casino Royale', 'James Bond, Independence Day, Sherlock',
+       "David Arnold is an English composer from Luton who wrote the music for five James Bond films, from Tomorrow Never Dies to Quantum of Solace.",
+       "He also scored Stargate and Independence Day, and wrote the music for the BBC’s Sherlock with Michael Price."),
+    _c('dario-marianelli', 'Dario Marianelli', 'Dario Marianelli Atonement', 'Atonement, Pride & Prejudice',
+       "Dario Marianelli is an Italian composer who trained in Florence and London and has made his career in British film.",
+       "He won an Oscar for Atonement – whose score includes the clatter of a typewriter – and also wrote the music for Pride & Prejudice, Anna Karenina and Darkest Hour."),
+    _c('joe-hisaishi', 'Joe Hisaishi', 'Joe Hisaishi Spirited Away', 'Spirited Away, My Neighbour Totoro',
+       "Joe Hisaishi is a Japanese composer best known for his long partnership with Hayao Miyazaki and Studio Ghibli.",
+       "His music for Nausicaä, My Neighbour Totoro, Princess Mononoke, Spirited Away and Howl’s Moving Castle is loved around the world."),
+    _c('nobuo-uematsu', 'Nobuo Uematsu', 'Nobuo Uematsu Final Fantasy', 'Final Fantasy',
+       "Nobuo Uematsu is a Japanese composer who taught himself music and went on to become one of the most famous names in video game music.",
+       "He wrote the music for most of the Final Fantasy games, and pieces such as Aerith’s Theme and One-Winged Angel are now played by orchestras around the world."),
+    _c('koji-kondo', 'Koji Kondo', 'Koji Kondo Super Mario', 'Super Mario Bros., The Legend of Zelda',
+       "Koji Kondo is a Japanese composer who joined Nintendo in the early 1980s.",
+       "He wrote the music for Super Mario Bros. and The Legend of Zelda – tunes that millions of people can hum, and some of the best-known music in video games."),
+    _c('austin-wintory', 'Austin Wintory', 'Austin Wintory Journey', 'Journey, The Banner Saga',
+       "Austin Wintory is an American composer best known for his music for video games.",
+       "His score for Journey became the first video game soundtrack nominated for a Grammy Award, and he has also written the music for The Banner Saga and Assassin’s Creed Syndicate."),
+    _c('bear-mccreary', 'Bear McCreary', 'Bear McCreary God of War', 'God of War, Battlestar Galactica, The Walking Dead',
+       "Bear McCreary is an American composer who works across television, film and games.",
+       "He made his name with Battlestar Galactica and wrote the theme for The Walking Dead. He has also scored the God of War games, Outlander and The Lord of the Rings: The Rings of Power."),
+    _c('debbie-wiseman', 'Debbie Wiseman', 'Debbie Wiseman Wolf Hall', 'Wilde, Wolf Hall',
+       "Debbie Wiseman is an English composer and conductor from London, and a familiar name to Classic FM listeners.",
+       "Her scores include the film Wilde and the BBC drama Wolf Hall, and she was made an OBE for services to music."),
+    _c('clint-mansell', 'Clint Mansell', 'Clint Mansell Requiem for a Dream', 'Requiem for a Dream, Black Swan, Moon',
+       "Clint Mansell is an English composer from Coventry who was the frontman of the band Pop Will Eat Itself before turning to film.",
+       "His piece Lux Aeterna from Requiem for a Dream has been used in countless trailers. He has also scored Black Swan, Moon and Stoker."),
+    _c('john-powell', 'John Powell', 'John Powell How to Train Your Dragon', 'How to Train Your Dragon, The Bourne Identity',
+       "John Powell is an English composer from London whose energetic, colourful music suits both action and animation.",
+       "He wrote the music for How to Train Your Dragon, the Bourne films, Happy Feet and Solo: A Star Wars Story. Anthony Willis, who we interviewed, worked with him for many years."),
+    _c('daniel-pemberton', 'Daniel Pemberton', 'Daniel Pemberton Spider-Verse', 'Spider-Man: Into the Spider-Verse, Steve Jobs',
+       "Daniel Pemberton is an English composer who started making music on computers as a teenager.",
+       "His playful, inventive scores include Steve Jobs, The Man from U.N.C.L.E., Enola Holmes and the Spider-Man: Spider-Verse films."),
+    _c('lorne-balfe', 'Lorne Balfe', 'Lorne Balfe Mission Impossible Fallout', 'Mission: Impossible, The Lego Batman Movie',
+       "Lorne Balfe is a Scottish composer from Inverness who began his career in Hans Zimmer’s team.",
+       "He has written the music for recent Mission: Impossible films, The Lego Batman Movie and the TV series His Dark Materials, and worked on Top Gun: Maverick."),
+    _c('gustavo-santaolalla', 'Gustavo Santaolalla', 'Gustavo Santaolalla Brokeback Mountain', 'Brokeback Mountain, Babel, The Last of Us',
+       "Gustavo Santaolalla is an Argentine musician and composer known for spare, guitar-led music.",
+       "He won Oscars two years running, for Brokeback Mountain and Babel, and wrote the music for The Last of Us video games and TV series."),
+    _c('olafur-arnalds', 'Ólafur Arnalds', 'Olafur Arnalds Broadchurch', 'Broadchurch',
+       "Ólafur Arnalds is an Icelandic composer who mixes piano and strings with gentle electronics.",
+       "He won a BAFTA for his music for the ITV drama Broadchurch."),
+    _c('michael-nyman', 'Michael Nyman', 'Michael Nyman The Piano', 'The Piano, The Draughtsman’s Contract',
+       "Michael Nyman is an English composer from London known for driving, repeating patterns of notes.",
+       "His long partnership with director Peter Greenaway began with The Draughtsman’s Contract, and his music for Jane Campion’s The Piano became a best-selling album."),
+    _c('nino-rota', 'Nino Rota', 'Nino Rota The Godfather', 'The Godfather, La Dolce Vita',
+       "Nino Rota (1911–1979) was an Italian composer who wrote the music for almost all of Federico Fellini’s films, including La Strada and La Dolce Vita.",
+       "He is also remembered for The Godfather, and won an Oscar for The Godfather Part II."),
+    _c('maurice-jarre', 'Maurice Jarre', 'Maurice Jarre Lawrence of Arabia', 'Lawrence of Arabia, Doctor Zhivago',
+       "Maurice Jarre (1924–2009) was a French composer whose work with director David Lean brought him worldwide fame.",
+       "He won Oscars for Lawrence of Arabia, Doctor Zhivago – with its famous Lara’s Theme – and A Passage to India."),
+    _c('elmer-bernstein', 'Elmer Bernstein', 'Elmer Bernstein Magnificent Seven', 'The Magnificent Seven, The Great Escape',
+       "Elmer Bernstein (1922–2004) was an American composer who wrote music for more than 150 films.",
+       "His rousing themes for The Magnificent Seven and The Great Escape are among the best known in cinema, and he won an Oscar for Thoroughly Modern Millie."),
+    _c('yoko-shimomura', 'Yoko Shimomura', 'Yoko Shimomura Kingdom Hearts', 'Kingdom Hearts, Street Fighter II',
+       "Yoko Shimomura is a Japanese composer and one of the best-known women in video game music.",
+       "She wrote the music for Street Fighter II and the Kingdom Hearts series, as well as Final Fantasy XV."),
+]

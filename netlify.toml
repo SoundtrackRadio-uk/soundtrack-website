@@ -17,3 +17,11 @@
   from = "/artist/*"
   to = "/composers/"
   status = 302
+[[redirects]]
+  from = "/listen-again/*"
+  to = "/specials/"
+  status = 301
+[[redirects]]
+  from = "/features/*"
+  to = "/specials/"
+  status = 301

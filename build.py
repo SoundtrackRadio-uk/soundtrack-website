@@ -34,13 +34,13 @@ BUILT = []
 
 
 def get(url, timeout=25):
-    req = urllib.request.Request(url, headers={'User-Agent': 'SoundtrackRadio-Website-Build/1.0'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'SoundtrackRadio-Website-Build/1.0 (https://www.soundtrackradio.co.uk; info@soundtrackradio.world)'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
 # ---------------------------------------------------------------- media from the old site
-MEDIA = [LOGO, BANNER, BG, '68e7ba4b2561a.jpg'] + [p['img'] for p in PRESENTERS] + \
+MEDIA = [LOGO, BANNER, BG, '68e7ba4b2561a.jpg'] + [p['img'] for p in PRESENTERS if p.get('img')] + \
         [i[k] for i in INTERVIEWS for k in ('img', 'img2', 'audio') if i.get(k)]
 MDIR = os.path.join(ROOT, 'static', 'media')
 os.makedirs(MDIR, exist_ok=True)
@@ -86,9 +86,43 @@ for c in COMPOSERS:
         print('no cover for', c['name'], e)
 json.dump(ART, open(ART_CACHE, 'w'), indent=1)
 
+PHOTOS = json.load(open(os.path.join(ROOT, 'composer_photos.json')))
+CDIR = os.path.join(ROOT, 'static', 'media', 'composers')
+os.makedirs(CDIR, exist_ok=True)
+for slug, ph in PHOTOS.items():
+    dest = os.path.join(CDIR, slug + '.jpg')
+    if os.path.exists(dest):
+        continue
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(get(ph['src'], 60))).convert('RGB')
+        w, h = im.size
+        side = min(w, h)
+        left = (w - side) // 2
+        top = 0 if h > w else 0          # portraits: keep the top (the face), landscapes: centre
+        if h > w:
+            top = max(0, min(int((h - side) * 0.15), h - side))
+        im = im.crop((left, top, left + side, top + side)).resize((600, 600), Image.LANCZOS)
+        im.save(dest, quality=86)
+        print('photo', slug)
+    except Exception as e:
+        print('no photo for', slug, e)
+
+
+def cphoto(slug):
+    return f'/media/composers/{slug}.jpg' if os.path.exists(os.path.join(CDIR, slug + '.jpg')) else ''
+
+
+def comp_img(c):
+    if cphoto(c['slug']):
+        return cphoto(c['slug'])
+    if c['slug'] == 'anthony-willis':
+        return M('6a74d369053e618aea6.jpg')
+    return (ART.get(c['slug']) or {}).get('img') or ICON
+
 
 # ---------------------------------------------------------------- layout
-NAV = [('/', 'Home'), ('/listen-again/', 'Listen again'), ('/progs/', 'Presenters'), ('/features/', 'Interviews'),
+NAV = [('/', 'Home'), ('/specials/', 'Specials'), ('/progs/', 'Presenters'),
        ('/composers/', 'Composers'), ('/played/', 'What was that track?'), ('/about-us/', 'About us'), ('/contact-us/', 'Contact')]
 
 
@@ -141,7 +175,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <div class="wrap top__in">
-    <a class="logo" href="/"><img src="{M(LOGO)}" alt="Soundtrack Radio" width="92" height="92"></a>
+    <a class="logo" href="/"><img src="{M(LOGO)}" alt="Soundtrack Radio" width="170" height="170"></a>
     <div class="np" id="np" hidden>
       <img id="np-art" alt="" src="{ICON_S}" width="64" height="64">
       <div><span class="np__lab">On air now</span><b id="np-title"></b><span id="np-artist"></span></div>
@@ -160,16 +194,15 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <footer class="foot">
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap foot__in">
-    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music, 24 hours a day.</p>
-    {apps_list()}</div>
-    <div><h2>Get in touch</h2><p><a href="/contact-us/">Suggest a soundtrack or send us a message</a></p>
-    <p>WhatsApp the studio: <a href="https://wa.me/44{WHATSAPP[1:]}">{WHATSAPP}</a></p>
-    <p><a href="{SOCIAL['facebook']}" rel="noopener">Facebook</a> · <a href="{SOCIAL['instagram']}" rel="noopener">Instagram</a> – @soundtrackradiouk</p></div>
+    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music, 24 hours a day.</p></div>
+    <div><h2>Talk to us</h2>
+    <p class="foot__btns"><a class="fbtn" href="/contact-us/">Get in touch</a> <a class="fbtn fbtn--wa" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a></p>
+    <p class="foot__btns"><a class="fbtn fbtn--fb" href="{SOCIAL['facebook']}" rel="noopener">Facebook</a> <a class="fbtn fbtn--ig" href="{SOCIAL['instagram']}" rel="noopener">Instagram</a></p></div>
     <div><h2>The small print</h2><ul>
       <li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-and-conditions/">Terms and conditions</a></li>
       <li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></div>
   </div>
-  <p class="wrap foot__copy">© Atlantic Screen Music. Soundtrack Radio is run by John Dash Media.</p>
+  <p class="wrap foot__copy">© Atlantic Screen Music.</p>
 </footer>
 <audio id="radio" preload="none"></audio>
 <script>window.SR={{stream:"{STREAM}",ga:"{GA}"}};</script>
@@ -192,10 +225,12 @@ def cards(items, cls='cards'):
         for p in items) + '</ul>'
 
 
-PRES_CARDS = [{'href': p['slug'], 'title': p['name'], 'desc': p['short'], 'img': M(p['img'])} for p in PRESENTERS]
+PRES_CARDS = [{'href': p['slug'], 'title': p['name'], 'desc': p['short'], 'img': M(p['img']) if p.get('img') else ICON} for p in PRESENTERS]
 INT_CARDS = [{'href': i['slug'], 'title': i['name'], 'desc': i['short'], 'img': M(i['img'])} for i in INTERVIEWS]
-COMP_CARDS = sorted([{'href': f'/artist/{c["slug"]}/', 'title': c['name'], 'desc': c['known'], 'img': (ART.get(c['slug']) or {}).get('img') or ICON}
+COMP_CARDS = sorted([{'href': f'/artist/{c["slug"]}/', 'title': c['name'], 'desc': c['known'], 'img': comp_img(c)}
                      for c in COMPOSERS], key=lambda c: c['title'].split()[-1])
+HOME_COMPOSERS = ['hans-zimmer', 'john-williams', 'ennio-morricone', 'howard-shore', 'james-horner', 'john-barry', 'max-richter', 'danny-elfman', 'alexandre-desplat', 'hildur-gudnadottir']
+HOME_CARDS = [next(x for x in COMP_CARDS if x['href'] == f'/artist/{h}/') for h in HOME_COMPOSERS]
 
 
 # ---------------------------------------------------------------- home
@@ -205,7 +240,7 @@ def home():
     <h1>The soundtrack to your day</h1>
     <p>The greatest music from film, television and video games, 24 hours a day. From classic movie themes to the latest scores and game soundtracks, we celebrate the art of the soundtrack composer.</p>
     <p class="btns"><button class="btn btn--big" type="button" data-play>▶ Listen live</button>
-    <a class="btn btn--line" href="/features/">Composer interviews</a> <a class="btn btn--line" href="/composers/">Composers</a></p>
+    <a class="btn btn--line" href="/specials/">Specials</a> <a class="btn btn--line" href="/composers/">Composers</a></p>
     {apps_list()}
   </div>
   <div class="hero__now" id="hero-now">
@@ -218,9 +253,9 @@ def home():
 <section class="sec"><h2 class="h2">Recently played</h2>
 <p class="lead">Heard something you loved? Here are the last few tracks we played. <a href="/played/">Look further back</a>.</p>
 <ul class="songs" id="recent"><li class="songs__wait">Loading the playlist…</li></ul></section>
-<section class="sec"><h2 class="h2">Composer interviews</h2>{cards(INT_CARDS)}</section>
+<section class="sec"><h2 class="h2">Specials</h2>{cards(INT_CARDS)}</section>
 <section class="sec"><h2 class="h2">Your presenters</h2>{cards(PRES_CARDS)}</section>
-<section class="sec"><h2 class="h2">Composers we play</h2>{cards(COMP_CARDS[:6], "cards cards--artists")}
+<section class="sec"><h2 class="h2">Composers we play</h2>{cards(HOME_CARDS, "cards cards--artists")}
 <p><a class="btn btn--line" href="/composers/">See all the composers</a></p></section>
 '''
     write('/', page('/', "Soundtrack Radio – the world's greatest screen music", body,
@@ -236,19 +271,15 @@ def interview_list():
                 f'<button class="btn btn--big" type="button" data-episode="{esc(i["embed"])}" data-title="{esc(i["name"])} talks to Steve Orchard">▶ Play the interview</button>')
         cls = 'film' if not out else 'orange'
         out += f'''<section class="cu cu--{cls}"><img src="{M(i["img"])}" alt="{esc(i["name"])}" loading="lazy"><div><h2>{esc(i["name"])}</h2><p>Interview with Steve Orchard. {esc(i["short"])}</p>
-<div class="cu__eps">{play} <a class="btn btn--line" style="color:#fff;border-color:#fff" href="{i["slug"]}">Read more</a></div></div></section>'''
+<div class="cu__eps">{play} <a class="btn btn--line" href="{i["slug"]}">Read more</a></div></div></section>'''
     return out + '''<dialog class="ep-dlg" id="ep-dlg"><div class="ep-dlg__in"><h2 id="ep-title"></h2><div class="ep-frame"><iframe id="ep-frame" title="Interview player" allow="autoplay"></iframe></div><audio id="ep-audio" controls preload="none"></audio>
 <form method="dialog"><button class="btn">Close</button></form></div></dialog>'''
 
 
 def listen_again():
-    body = f'''<h1 class="h1">Listen again</h1><p class="lead">Missed something? Listen again to our composer interviews – press play and it starts straight away.</p>
-{interview_list()}
-<section class="sec"><h2 class="h2">Your presenters</h2>{cards(PRES_CARDS)}</section>'''
-    write('/listen-again/', page('/listen-again/', 'Listen again to Soundtrack Radio', body, 'Catch up on recent Soundtrack Radio composer interviews.'))
-    body = f'''<h1 class="h1">Composer interviews</h1><p class="lead">Conversations with the composers behind the music you hear on Soundtrack Radio. Newest first.</p>
+    body = f'''<h1 class="h1">Specials</h1><p class="lead">Our composer interviews and specials – conversations with the people behind the music you hear on Soundtrack Radio. Press play and it starts straight away. Newest first.</p>
 {interview_list()}'''
-    write('/features/', page('/features/', 'Composer interviews and features', body, 'Listen to Soundtrack Radio interviews with film, TV and game composers, including Anthony Willis and Ilan Eshkeri, talking to Steve Orchard.'))
+    write('/specials/', page('/specials/', 'Specials – composer interviews', body, 'Listen again to Soundtrack Radio specials and interviews with film, TV and game composers, including Anthony Willis and Ilan Eshkeri, talking to Steve Orchard.'))
     for i in INTERVIEWS:
         if i.get('audio'):
             player = f'<audio controls preload="none" src="{esc(M(i["audio"]))}" style="width:100%;margin:8px 0 20px"></audio>'
@@ -258,21 +289,21 @@ def listen_again():
         paras = ''.join(f'<p>{x}</p>' for x in i['body'])
         others = [c for c in INT_CARDS if c['href'] != i['slug']]
         body = f'''<article class="prose"><h1 class="h1">{esc(i["name"])}</h1>{pics}{paras}<p><b>🎧 Listen to the full conversation</b></p>{player}</article>
-<aside class="more"><h2 class="h2">More interviews</h2>{cards(others)}</aside>'''
+<aside class="more"><h2 class="h2">More specials</h2>{cards(others)}</aside>'''
         ld = {"@context": "https://schema.org", "@type": "PodcastEpisode", "name": i['title'], "description": i['desc'], "url": O + i['slug'],
-              "partOfSeries": {"@type": "PodcastSeries", "name": "Soundtrack Radio composer interviews", "url": O + "/features/"}}
+              "partOfSeries": {"@type": "PodcastSeries", "name": "Soundtrack Radio specials", "url": O + "/specials/"}}
         write(i['slug'], page(i['slug'], i['title'], body, i['desc'], ld=ld))
 
 
 # ---------------------------------------------------------------- presenters
 def presenters():
     body = f'<h1 class="h1">Presenters</h1><p class="lead">Meet the voices of Soundtrack Radio.</p>{cards(PRES_CARDS, "cards cards--big")}'
-    write('/progs/', page('/progs/', 'Soundtrack Radio presenters', body, 'Meet the Soundtrack Radio presenters, Steve Orchard and Matt Jamison.'))
+    write('/progs/', page('/progs/', 'Soundtrack Radio presenters', body, 'Meet the Soundtrack Radio presenters: Steve Orchard, Matt Jamison and John Dash.'))
     for p in PRESENTERS:
         paras = ''.join(f'<p>{esc(x)}</p>' for x in p['body'])
         others = [c for c in PRES_CARDS if c['href'] != p['slug']] + INT_CARDS
-        body = f'''<article class="prose"><h1 class="h1">{esc(p["name"])}</h1><img src="{M(p["img"])}" alt="{esc(p["name"])}">{paras}
-<p><a class="btn" href="/contact-us/">Get in touch</a> <a class="btn btn--line" href="/listen-again/">Listen again</a></p></article>
+        body = f'''<article class="prose"><h1 class="h1">{esc(p["name"])}</h1>{f'<img src="{M(p["img"])}" alt="{esc(p["name"])}">' if p.get('img') else ''}{paras}
+<p><a class="btn" href="/contact-us/">Get in touch</a> <a class="btn btn--line" href="/specials/">Specials</a></p></article>
 <aside class="more"><h2 class="h2">More from Soundtrack Radio</h2>{cards(others)}</aside>'''
         ld = {"@context": "https://schema.org", "@type": "Person", "name": p['name'], "jobTitle": "Presenter", "worksFor": {"@id": O + "/#station"}, "url": O + p['slug']}
         write(p['slug'], page(p['slug'], p['name'], body, p['short'], ld=ld))
@@ -282,11 +313,20 @@ def presenters():
 def composers():
     body = f'''<h1 class="h1">Composers</h1><p class="lead">The stories behind some of the composers you hear on Soundtrack Radio. Pick a composer to find out more.</p>
 {cards(COMP_CARDS, "cards cards--artists")}'''
-    write('/composers/', page('/composers/', 'Composers we play', body, 'Composer profiles: Hans Zimmer, John Williams, Ennio Morricone, Jeremy Soule, Max Richter and more of the composers you hear on Soundtrack Radio.'))
+    write('/composers/', page('/composers/', 'Composers we play', body, f'Profiles of {len(COMPOSERS)} composers you hear on Soundtrack Radio, including Hans Zimmer, John Williams, Ennio Morricone, Howard Shore, John Barry and Max Richter.'))
     for c in COMPOSERS:
         path = f'/artist/{c["slug"]}/'
         a = ART.get(c['slug']) or {}
-        img = f'<img src="{a["img"]}" alt="{esc(a.get("album", c["name"]))} album cover"><p class="credit">Album cover: {esc(a.get("album", ""))}</p>' if a.get('img') else ''
+        ph = PHOTOS.get(c['slug'])
+        if cphoto(c['slug']) and ph:
+            img = (f'<img class="portrait" src="{cphoto(c["slug"])}" alt="{esc(c["name"])}">'
+                   f'<p class="credit">Photo: {esc(ph["artist"])}, <a href="{esc(ph["page"])}" rel="noopener">{esc(ph["licence"])}</a>, via Wikimedia Commons</p>')
+        elif c['slug'] == 'anthony-willis':
+            img = f'<img class="portrait" src="{M("6a74d369053e618aea6.jpg")}" alt="{esc(c["name"])}">'
+        elif a.get('img'):
+            img = f'<img class="portrait" src="{a["img"]}" alt="{esc(a.get("album", c["name"]))} album cover"><p class="credit">Album cover: {esc(a.get("album", ""))}</p>'
+        else:
+            img = ''
         paras = ''.join(f'<p>{esc(x)}</p>' for x in c['body'])
         extra = f'<p><a class="btn" href="{c["interview"]}">Listen to the interview</a></p>' if c.get('interview') else ''
         if a.get('apple'):
@@ -306,9 +346,8 @@ def player_page():
 <h1 id="pl-title">Soundtrack Radio</h1><p id="pl-artist" class="player__artist">The soundtrack to your day</p>
 <button class="playbig" type="button" data-play aria-label="Play Soundtrack Radio"><span class="listen__ic" aria-hidden="true"></span></button>
 <p class="buy" id="pl-buy"></p>
-<p class="lead">Keep this page open while you listen. You can also listen on our free app or on Amazon Alexa.</p>
-{apps_list()}
-<p>WhatsApp the studio: <a href="https://wa.me/44{WHATSAPP[1:]}">{WHATSAPP}</a> · <a href="/contact-us/">Email the studio</a></p>
+<p class="lead">Keep this page open while you listen.</p>
+<p class="foot__btns"><a class="btn" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a> <a class="btn btn--line" href="/contact-us/">Get in touch</a></p>
 </section>
 <section class="sec"><h2 class="h2">Recently played</h2><ul class="songs" id="recent"></ul></section>'''
     write('/player/', page('/player/', 'Listen live', body, 'Listen live to Soundtrack Radio – the greatest music from film, television and video games, 24 hours a day.'))
@@ -331,7 +370,7 @@ def contact_page():
     body = f'''<h1 class="h1">Contact us</h1>
 <section class="hero hero--small"><div class="hero__txt"><h2>Get in touch</h2>
 <p>Want to suggest a soundtrack, tell us what you think, or talk to us about working together? Send us a message using the form below.</p>
-<p class="btns"><a class="btn btn--big" href="#form">Send a message</a> <a class="btn btn--line" href="https://wa.me/44{WHATSAPP[1:]}">WhatsApp {WHATSAPP}</a></p></div></section>
+<p class="btns"><a class="btn btn--big" href="#form">Send a message</a> <a class="btn btn--line" href="https://wa.me/44{WHATSAPP[1:]}">WhatsApp us</a></p></div></section>
 <ul class="tiles">
 <li><h3>Suggest a soundtrack</h3><p>A film, TV or game score you'd love to hear? Tell us the title and the composer.</p></li>
 <li><h3>Tell us what you think</h3><p>Ideas, favourite composers or anything else – we read every message.</p></li>
@@ -355,7 +394,7 @@ def contact_page():
 
 def text_pages():
     write('/about-us/', page('/about-us/', 'About Soundtrack Radio',
-                             f'<article class="prose"><h1 class="h1">About us</h1>{ABOUT}</article><aside class="more"><h2 class="h2">Composer interviews</h2>{cards(INT_CARDS)}</aside>',
+                             f'<article class="prose"><h1 class="h1">About us</h1>{ABOUT}</article><aside class="more"><h2 class="h2">Specials</h2>{cards(INT_CARDS)}</aside>',
                              'About Soundtrack Radio, the UK station for music from film, TV and video games, owned by Atlantic Screen Music. How to listen, who we are and FAQs.'))
     write('/terms-and-conditions/', page('/terms-and-conditions/', 'Terms and conditions', f'<article class="prose prose--legal"><h1 class="h1">Terms and conditions</h1>{TERMS}</article>', 'The terms of use for the Soundtrack Radio website and app.'))
     write('/privacy-policy/', page('/privacy-policy/', 'Privacy policy', f'<article class="prose prose--legal"><h1 class="h1">Privacy policy</h1>{PRIVACY}</article>', 'How Soundtrack Radio uses your information and cookies.'))
@@ -376,12 +415,12 @@ open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nS
 open(os.path.join(SITE, 'llms.txt'), 'w').write(f'''# Soundtrack Radio
 
 > Soundtrack Radio is a UK radio station playing the greatest music from film, television and video games, 24 hours a day.
-> Launched on 31 October 2025, it celebrates the art of the soundtrack composer. Owned by Atlantic Screen Music and run by John Dash Media.
-> Presenters: Steve Orchard (Chairman of Atlantic Screen Group, former Classic FM Programme Director) and Matt Jamison.
-> Listen at {O}/player/, on the free Soundtrack Radio app for iPhone and Android, or on Amazon Alexa.
+> Launched on 31 October 2025, it celebrates the art of the soundtrack composer. Owned by Atlantic Screen Music.
+> Presenters: Steve Orchard (Chairman of Atlantic Screen Group, former Classic FM Programme Director), Matt Jamison and John Dash.
+> Listen at {O}/player/ or on the free Soundtrack Radio app for iPhone and Android.
 
 - [Listen live]({O}/player/)
-- [Composer interviews]({O}/features/): Anthony Willis (Wuthering Heights), Ilan Eshkeri
+- [Specials and composer interviews]({O}/specials/): Anthony Willis (Wuthering Heights), Ilan Eshkeri
 - [Composer profiles]({O}/composers/)
 - [Presenters]({O}/progs/)
 - [What was that track? Playlist search]({O}/played/)

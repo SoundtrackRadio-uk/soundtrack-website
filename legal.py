@@ -1,6 +1,6 @@
 """Soundtrack Radio – small print.
 
-TERMS: copied from the old AIIR site (sections 2–19 and the Monkey vinyl competition), with the complaints email link fixed
+TERMS: copied from the old AIIR site (sections 2–19; the Monkey vinyl competition terms removed 5 Dec 2026), with the complaints email link fixed
 (it pointed at hello@careradio.org). Section 1 was not captured in the copy and has been written short – John to check.
 PRIVACY: written new for the new site (no AIIR) – John to check.
 """
@@ -85,10 +85,6 @@ TERMS = f'''
 <p>19. LAW AND JURISDICTION</p>
 <p>These Terms of Use are governed by English law, and any disputes will be subject to the exclusive jurisdiction of the English courts.</p>
 <p>These Terms were last updated in December 2026.</p>
-<h2>Additional terms and conditions for the Monkey vinyl competition</h2>
-<p>No purchase is necessary. We are giving 12 individuals the chance to receive a limited edition The Monkey Vinyl each.</p>
-<p>More detail on entry requirements is within the competition entry post on Facebook and Instagram. There is no cash alternative. The prize is not transferable. The competition is not open to any employees of Soundtrack Radio or their direct family members, including a mother, father, sibling, child, grandparent or partner. Only one entry per person. You can enter the competition via Facebook or Instagram. There will be twelve winners selected in total. The winners will be selected at random from all eligible entries on Facebook or Instagram. The winners will be notified on social media within seven working days of the closing date. The winners’ names and winning entries will be used in post-promotional publicity. All competition entries may be used in the post-promotional activity. This competition is open to residents of the United Kingdom only. This competition is in no way associated with or endorsed by Facebook. The promoter’s decision is final.</p>
-<p>Entries closed at 23:59 on 14.11.2025.</p>
 '''
 
 PRIVACY = f'''

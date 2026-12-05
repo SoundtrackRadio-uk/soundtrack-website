@@ -10,6 +10,7 @@ const JA = /^(a:?d|ads?|advert|this is|you'?re listening|your listening|soundtra
 const JT = /voice ?only|ad ?break|advert|^sweeper|^jingle|^promo$|^ident|^liner|^news$|soundtrack ?radio|you'?re listening|^id$/i;
 export function isSong(artist, title) {
   if (!artist || !title) return false;
+  if (PRESENTERS.test(artist.trim())) return false;
   if (JA.test(artist.trim()) || JT.test(title.trim()) || JT.test(artist.trim())) return false;
 
   return true;
@@ -53,8 +54,15 @@ export async function readIcy() {
   } finally { clearTimeout(timer); }
 }
 
+// When a presenter is on air the playout sends "Presenter - Title - Composer" (e.g. "Matt - The Breaking of the
+// Fellowship from the movie ... - Howard Shore"), otherwise "Composer - Title". The presenter is dropped.
+const PRESENTERS = /^(matt|matt jamison|steve|steve orchard|john|john dash)$/i;
 export function split(streamTitle) {
   const s = (streamTitle || "").replace(/\s+/g, " ").trim();
+  const parts = s.split(" - ");
+  if (parts.length >= 3 && PRESENTERS.test(parts[0].trim())) {
+    return { artist: parts[parts.length - 1].trim(), title: parts.slice(1, -1).join(" - ").trim(), presenter: parts[0].trim() };
+  }
   const i = s.indexOf(" - ");
   if (i < 0) return { artist: "", title: s };
   return { artist: s.slice(0, i).trim(), title: s.slice(i + 3).trim() };
@@ -170,6 +178,15 @@ export async function poll() {
       state.recent = state.recent.slice(0, KEEP);
     }
   }
+  // put right songs saved before the presenter fix ("Matt" as the artist)
+  for (const x of state.recent) {
+    if (PRESENTERS.test((x.artist || "").trim()) && (x.title || "").includes(" - ")) {
+      const k = x.title.lastIndexOf(" - ");
+      x.artist = x.title.slice(k + 3).trim(); x.title = x.title.slice(0, k).trim();
+      delete x.art; delete x.apple; x.tries2 = 0;
+    }
+  }
+  state.recent = state.recent.filter((x) => !PRESENTERS.test((x.artist || "").trim()));
   // try again for earlier songs that came through without a cover (at most 2 per check)
   let tries = 0;
   for (const s of state.recent) {

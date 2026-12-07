@@ -1,6 +1,5 @@
 /schedule/*  /progs/  301
 /searchresults/*  /  301
 /played/:song  /played/  301
-/artist/*  /composers/  302
 /listen-again/*  /specials/  301
 /features/*  /specials/  301

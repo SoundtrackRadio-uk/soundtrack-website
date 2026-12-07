@@ -393,9 +393,9 @@ def contact_page():
 <li><h3>Work with us</h3><p>Talk to us about sponsorship, partnerships or interviews.</p></li></ul>
 <p>You can also find us on <a href="{SOCIAL['facebook']}" rel="noopener">Facebook</a> and <a href="{SOCIAL['instagram']}" rel="noopener">Instagram</a> at @soundtrackradiouk.</p>
 <h2 class="h2" id="form">Send us a message</h2>
-<form class="form" name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field" onsubmit="return window.srSend?srSend(this):true">
-<input type="hidden" name="form-name" value="contact">
-<p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+<form class="form" name="contact" method="POST" action="https://formsubmit.co/info@soundtrackradio.world" onsubmit="return window.srSend?srSend(this):true">
+<input type="hidden" name="_subject" value="Soundtrack Radio website message"><input type="hidden" name="_next" value="https://www.soundtrackradio.co.uk/thank-you/"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+<p class="hp"><label>Leave this empty <input name="_honey"></label></p>
 <label>Your name <input name="name" required autocomplete="name"></label>
 <label>Your email <input name="email" type="email" required autocomplete="email"></label>
 <label>What is it about?

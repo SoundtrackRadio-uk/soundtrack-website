@@ -49,6 +49,10 @@ for f in MEDIA:
     if not os.path.exists(dest):
         try:
             data = get(OLD + f, 90)
+            # Cloudflare Pages refuses files over 25 MiB, so big ones stay linked to the old site
+            if len(data) > 24 * 1024 * 1024:
+                print('too big for Pages, linking to old site:', f, len(data))
+                continue
             open(dest, 'wb').write(data)
             print('copied', f)
         except Exception as e:

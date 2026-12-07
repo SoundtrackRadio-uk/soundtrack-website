@@ -1,6 +1,7 @@
 // Cloudflare Pages version of netlify/lib/np.mjs
 // Soundtrack Radio – live now playing, read straight from the Revma stream (no AIIR).
 import PRODUCTION from "./production.js";
+import { searchMusic } from "./music.js";
 
 export const STREAM = "https://stream.rcs.revma.com/nep4pkyctncwv";
 const KEY = "nowplaying";
@@ -119,9 +120,7 @@ export async function lookup(artist, title) {
 }
 
 async function search(term, entity) {
-  const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=${entity}&limit=15&country=GB`);
-  if (!r.ok) return [];
-  const d = await r.json();
+  const d = await searchMusic(term, entity);
   return d.results || [];
 }
 
@@ -206,6 +205,7 @@ export async function poll(env) {
   // try again for earlier songs that came through without a cover (at most 2 per check)
   let tries = 0;
   for (const s of state.recent) {
+    if (!s.art && !s.dz && s.at > new Date(Date.now() - 2 * 86400000).toISOString()) { s.tries2 = 0; s.dz = 1; } // one more go now Deezer is the fallback (7 Dec 2026)
     if (tries >= 3) break;
     if (s.art || (s.tries2 || 0) >= 3) continue;
     tries++;

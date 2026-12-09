@@ -44,9 +44,12 @@ MEDIA = [LOGO, BANNER, BG, '68e7ba4b2561a.jpg'] + [p['img'] for p in PRESENTERS 
         [i[k] for i in INTERVIEWS for k in ('img', 'img2', 'audio') if i.get(k)]
 MDIR = os.path.join(ROOT, 'static', 'media')
 os.makedirs(MDIR, exist_ok=True)
+# Files too big for Pages (over 25 MiB) live in Cloudflare R2: bucket station-media, served at media.soundtrackradio.co.uk (9 Dec 2026)
+R2 = 'https://media.soundtrackradio.co.uk/'
+R2_FILES = {'6a74d0283781c1c5d26.mp3'}  # Anthony Willis interview, 39 MB
 for f in MEDIA:
     dest = os.path.join(MDIR, f)
-    if not os.path.exists(dest):
+    if f not in R2_FILES and not os.path.exists(dest):
         try:
             data = get(OLD + f, 90)
             # Cloudflare Pages refuses files over 25 MiB, so big ones stay linked to the old site
@@ -60,6 +63,8 @@ for f in MEDIA:
 
 
 def M(f):
+    if f in R2_FILES:
+        return R2 + f
     return '/media/' + f if os.path.exists(os.path.join(MDIR, f)) else OLD + f
 
 

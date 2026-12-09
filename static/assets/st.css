@@ -281,3 +281,4 @@ select:focus,input:focus,textarea:focus{border-color:var(--terra);outline:0}
 .listen{white-space:nowrap;flex:0 0 auto}.np{min-width:0;flex:1 1 auto}
 /* 9 Dec 2026 (John): the logo's own background fades softly into the header picture behind it */
 .logo{border-radius:0;box-shadow:none;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,rgba(0,0,0,.6) 70%,transparent 100%)}
+.logo{-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 50%,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%)}

@@ -278,3 +278,4 @@ select:focus,input:focus,textarea:focus{border-color:var(--terra);outline:0}
 @media (max-width:1100px){.logo{width:320px;height:140px}.logo img{width:500px!important;height:500px!important}}
 @media (max-width:900px){.logo{width:270px;height:116px}.logo img{width:420px!important;height:420px!important}}
 @media (max-width:560px){.logo{width:200px;height:88px}.logo img{width:320px!important;height:320px!important}}
+.listen{white-space:nowrap;flex:0 0 auto}.np{min-width:0;flex:1 1 auto}

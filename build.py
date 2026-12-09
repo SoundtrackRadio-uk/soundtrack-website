@@ -222,7 +222,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <footer class="foot">
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap foot__in">
-    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music, 24 hours a day.</p></div>
+    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music.</p></div>
     <div><h2>Talk to us</h2>
     <p class="foot__btns"><a class="fbtn" href="/contact-us/">Get in touch</a><a class="fbtn" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a><a class="fbtn fbtn--line" href="{SOCIAL['facebook']}" rel="noopener">Facebook</a><a class="fbtn fbtn--line" href="{SOCIAL['instagram']}" rel="noopener">Instagram</a></p></div>
     <div><h2>The small print</h2><ul>

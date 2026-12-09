@@ -34,9 +34,18 @@ BUILT = []
 
 
 def get(url, timeout=25):
-    req = urllib.request.Request(url, headers={'User-Agent': 'SoundtrackRadio-Website-Build/1.0 (https://www.soundtrackradio.co.uk; info@soundtrackradio.world)'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+    # AIIR is closing: its files were copied to Cloudflare R2 on 9 Dec 2026 (media.soundtrackradio.co.uk/aiir/...). Try that copy first.
+    mirror = None
+    if url.startswith('https://mmo.aiircdn.com/'):
+        mirror = 'https://media.soundtrackradio.co.uk/aiir/mmo.aiircdn.com/' + url[len('https://mmo.aiircdn.com/'):]
+    for u in filter(None, (mirror, url)):
+        try:
+            req = urllib.request.Request(u, headers={'User-Agent': 'SoundtrackRadio-Website-Build/1.0 (https://www.soundtrackradio.co.uk; info@soundtrackradio.world)'})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception:
+            if u == url:
+                raise
 
 
 # ---------------------------------------------------------------- media from the old site

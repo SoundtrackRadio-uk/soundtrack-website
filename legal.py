@@ -94,13 +94,13 @@ PRIVACY = f'''
 <h2>Listening</h2>
 <p>When you listen live, the audio comes from our streaming provider. Like any web server, it receives your device's internet address and the type of player you are using, so it can send you the stream and count how many people are listening. We do not use this to identify you.</p>
 <h2>Messages you send us</h2>
-<p>If you use the form on our contact page, we receive your name, your email address and your message. We use them only to read and reply to your message, and we keep them only as long as we need to. We never sell your details or pass them to anyone else for marketing.</p>
+<p>If you use the form on our contact page, we receive your name, your email address and your message. The form is passed to us by FormSubmit (formsubmit.co), a service that emails it to us. We use them only to read and reply to your message, and we keep them only as long as we need to. We never sell your details or pass them to anyone else for marketing.</p>
 <h2>Cookies and analytics</h2>
 <p>We would like to use Google Analytics to see how many people visit the site and which pages they look at, so we can make it better. It sets cookies on your device. We only switch it on if you press Accept on our cookie message. You can change your mind at any time using the Cookie settings link at the bottom of every page.</p>
 <p>The site also remembers your cookie choice on your own device. That is needed for the site to work and is not used to track you.</p>
 <h2>Other websites</h2>
 <p>Our pages link to other websites, such as Apple Music, Amazon, Spotify, Facebook and Instagram, and show album covers from Apple. If you follow a link, the other website's own privacy policy applies.</p>
 <h2>Your rights</h2>
-<p>You can ask us for a copy of the information we hold about you, ask us to correct it or ask us to delete it. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are not happy with how we have handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+<p>You can ask us for a copy of the information we hold about you, ask us to correct it or ask us to delete it. Email <a href="mailto:{EMAIL}">{EMAIL}</a>. If you are not happy with how we have handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a> or on 0303 123 1113.</p>
 <p>This policy was last updated in December 2026.</p>
 '''

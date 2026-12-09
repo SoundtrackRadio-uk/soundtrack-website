@@ -42,7 +42,10 @@ def get(url, timeout=25):
         try:
             req = urllib.request.Request(u, headers={'User-Agent': 'SoundtrackRadio-Website-Build/1.0 (https://www.soundtrackradio.co.uk; info@soundtrackradio.world)'})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                data = r.read()
+            if u == url and mirror:
+                print('AIIR fallback (not in the R2 copy):', url)
+            return data
         except Exception:
             if u == url:
                 raise

@@ -271,3 +271,10 @@ select:focus,input:focus,textarea:focus{border-color:var(--terra);outline:0}
 /* "The soundtrack to your day" always on one line, sized to fit its box */
 .hero__txt{container-type:inline-size}
 .hero__txt h1{white-space:nowrap;font-size:min(3.4rem,7.3cqw)!important;line-height:1.05}
+/* 9 Dec 2026 (John): much bigger logo at the top. The logo file is a square tile with small words in the middle,
+   so we show a wide window onto it, zoomed in, which makes "Soundtrack Radio" itself about four times bigger. */
+.logo{display:block;position:relative;flex:0 0 auto;width:380px;height:170px;overflow:hidden;border-radius:16px}
+.logo img{position:absolute;left:50%;top:50%;width:600px!important;height:600px!important;max-width:none;transform:translate(-50%,-50%);border-radius:0!important}
+@media (max-width:1100px){.logo{width:320px;height:140px}.logo img{width:500px!important;height:500px!important}}
+@media (max-width:900px){.logo{width:270px;height:116px}.logo img{width:420px!important;height:420px!important}}
+@media (max-width:560px){.logo{width:200px;height:88px}.logo img{width:320px!important;height:320px!important}}

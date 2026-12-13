@@ -18,6 +18,8 @@ SITE = os.path.join(ROOT, 'site')
 O = 'https://soundtrackradio.co.uk'
 STREAM = 'https://stream.rcs.revma.com/nep4pkyctncwv'
 GA = 'G-12BD0NR380'
+# DAX listener consent: Google's certified consent tool (AdSense > Privacy & messaging) - AdSense account that holds this site
+CMP_PUB = 'pub-7959773050524622'
 EMAIL = 'info@soundtrackradio.world'
 WHATSAPP = '07457428757'
 OLD = 'https://mmo.aiircdn.com/681/'
@@ -250,6 +252,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 </footer>
 <audio id="radio" preload="none"></audio>
 <script>window.SR={{stream:"{STREAM}",ga:"{GA}",cp:{json.dumps({c["name"]: cphoto(c["slug"]) for c in SHOWN}, ensure_ascii=False)}}};</script>
+<script src="/assets/dax.js?v={VER}" data-cmp="{CMP_PUB}" defer></script>
 <script src="/assets/st.js?v={VER}" defer></script>
 </body>
 </html>

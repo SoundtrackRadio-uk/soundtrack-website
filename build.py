@@ -254,6 +254,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <script>window.SR={{stream:"{STREAM}",ga:"{GA}",cp:{json.dumps({c["name"]: cphoto(c["slug"]) for c in SHOWN}, ensure_ascii=False)}}};</script>
 <script src="/assets/dax.js?v={VER}" data-cmp="{CMP_PUB}" defer></script>
 <script src="/assets/st.js?v={VER}" defer></script>
+<script src="/assets/season.js?v={VER}" data-line="Christmas at the movies – merry Christmas from Soundtrack Radio" data-c1="#0b1a3a" data-c2="#1f3b73" data-text="#ffd98a" defer></script>
 </body>
 </html>
 '''

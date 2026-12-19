@@ -186,7 +186,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
     full_title = title if 'Soundtrack Radio' in title else f'{title} – Soundtrack Radio'
     station = {"@context": "https://schema.org", "@type": "RadioStation", "@id": O + "/#station", "name": "Soundtrack Radio",
                "alternateName": "Soundtrack Radio UK", "url": O + "/", "logo": O + "/brand/icon-1024.png",
-               "slogan": "The soundtrack to your day", "description": "Soundtrack Radio – the world's greatest screen music.",
+               "slogan": "The greatest screen music ever written", "description": "Soundtrack Radio – the world's greatest screen music.",
                "foundingDate": "2025-10-31", "areaServed": "GB", "email": EMAIL,
                "genre": ["Film music", "Soundtracks", "TV themes", "Video game music"],
                "parentOrganization": {"@type": "Organization", "name": "Atlantic Screen Music", "legalName": "ASM One Limited"},
@@ -241,7 +241,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <footer class="foot">
   <div class="stripes" aria-hidden="true"></div>
   <div class="wrap foot__in">
-    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The soundtrack to your day – the world's greatest screen music.</p></div>
+    <div><img src="{M(LOGO)}" alt="Soundtrack Radio" width="120" height="120" loading="lazy"><p>The greatest screen music ever written.</p></div>
     <div><h2>Talk to us</h2>
     <p class="foot__btns"><a class="fbtn" href="/contact-us/">Get in touch</a><a class="fbtn" href="https://wa.me/44{WHATSAPP[1:]}" rel="noopener">WhatsApp us</a><a class="fbtn fbtn--line" href="{SOCIAL['facebook']}" rel="noopener">Facebook</a><a class="fbtn fbtn--line" href="{SOCIAL['instagram']}" rel="noopener">Instagram</a></p></div>
     <div><h2>The small print</h2><ul>
@@ -254,7 +254,7 @@ def page(path, title, body, desc='', extra_head='', ld=None):
 <script>window.SR={{stream:"{STREAM}",ga:"{GA}",cp:{json.dumps({c["name"]: cphoto(c["slug"]) for c in SHOWN}, ensure_ascii=False)}}};</script>
 <script src="/assets/dax.js?v={VER}" data-cmp="{CMP_PUB}" defer></script>
 <script src="/assets/st.js?v={VER}" defer></script>
-<script src="/assets/season.js?v={VER}" data-line="The soundtrack to your Christmas – merry Christmas from Soundtrack Radio" data-c1="#140404" data-c2="#c0200f" data-text="#ffffff" defer></script>
+<script src="/assets/season.js?v={VER}" data-line="The greatest screen music ever written – merry Christmas from Soundtrack Radio" data-c1="#140404" data-c2="#c0200f" data-text="#ffffff" defer></script>
 </body>
 </html>
 '''
@@ -285,7 +285,7 @@ HOME_CARDS = [x for h in HOME_COMPOSERS for x in COMP_CARDS if x['href'] == f'/a
 def home():
     body = f'''<section class="hero">
   <div class="hero__txt">
-    <h1>The soundtrack to your day</h1>
+    <h1>The greatest screen music ever written</h1>
     <p>The greatest music from film, television and video games, 24 hours a day. From classic movie themes to the latest scores and game soundtracks, we celebrate the art of the soundtrack composer.</p>
     <p class="btns"><button class="btn btn--big" type="button" data-play>▶ Listen live</button>
     <a class="btn btn--line" href="/specials/">Specials</a> <a class="btn btn--line" href="/composers/">Composers</a></p>
@@ -294,7 +294,7 @@ def home():
   <div class="hero__now" id="hero-now">
     <span class="tag">Playing now</span>
     <img id="hn-art" src="{ICON}" alt="" width="300" height="300">
-    <b id="hn-title">Soundtrack Radio</b><span id="hn-artist">The soundtrack to your day</span>
+    <b id="hn-title">Soundtrack Radio</b><span id="hn-artist">The greatest screen music ever written</span>
     <span class="buy" id="hn-buy"></span>
   </div>
 </section>
@@ -384,7 +384,7 @@ def player_page():
     body = f'''<section class="player">
 <img id="pl-art" src="{ICON}" alt="" width="360" height="360">
 <span class="tag">On air now</span>
-<h1 id="pl-title">Soundtrack Radio</h1><p id="pl-artist" class="player__artist">The soundtrack to your day</p>
+<h1 id="pl-title">Soundtrack Radio</h1><p id="pl-artist" class="player__artist">The greatest screen music ever written</p>
 <button class="playbig" type="button" data-play aria-label="Play Soundtrack Radio"><span class="listen__ic" aria-hidden="true"></span></button>
 <p class="buy" id="pl-buy"></p>
 <p class="lead">Keep this page open while you listen.</p>

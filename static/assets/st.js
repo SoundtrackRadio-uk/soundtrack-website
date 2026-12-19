@@ -17,7 +17,7 @@
   }
   var NM = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MediaSession;
   function meta() {
-    var n = cur || { title: 'Soundtrack Radio', artist: 'The soundtrack to your day' }, art = pic(n, '/brand/icon-512.png'); if (art.charAt(0) === '/') art = location.origin + art;
+    var n = cur || { title: 'Soundtrack Radio', artist: 'The greatest screen music ever written' }, art = pic(n, '/brand/icon-512.png'); if (art.charAt(0) === '/') art = location.origin + art;
     try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: n.title, artist: n.artist + ' · Soundtrack Radio', artwork: [{ src: art, sizes: '512x512' }] }); navigator.mediaSession.setActionHandler('play', play); navigator.mediaSession.setActionHandler('pause', stop); } } catch (e) { }
     try { if (NM) { NM.setMetadata({ title: n.title, artist: n.artist + ' · Soundtrack Radio', artwork: [{ src: art, sizes: '512x512' }] }); NM.setPlaybackState({ playbackState: au.paused ? 'paused' : 'playing' }); NM.setActionHandler({ action: 'play' }, play); NM.setActionHandler({ action: 'pause' }, stop); } } catch (e) { }
   }

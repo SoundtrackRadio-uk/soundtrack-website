@@ -103,7 +103,7 @@ COMPOSERS = [
 ]
 
 ABOUT = '''
-<h2>The soundtrack to your day</h2>
+<h2>The greatest screen music ever written</h2>
 <p>Soundtrack Radio plays the greatest music from film, television and video games, 24 hours a day, celebrating the composers who bring stories to life on screen.</p>
 <h3>Our mission</h3>
 <p>To bring the world's most beautiful screen music to listeners in a way that brings calm, reflection and inspiration, and to deepen appreciation of composers and their work.</p>
